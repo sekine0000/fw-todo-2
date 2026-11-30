@@ -21,7 +21,7 @@ public class ProgressController {
     }
     public record ProgressResponse(Progress overall, List<Progress> categories) {}
 
-    @GetMapping("/api/todos/progress")
+    @GetMapping({"/api/todos/progress", "/todos/progress"})
     public ResponseEntity<ProgressResponse> progress() {
         var rows = mapper.categoryProgress();
         var categories = rows.stream()

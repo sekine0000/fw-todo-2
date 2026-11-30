@@ -12,13 +12,26 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest({ApiKeyController.class, FavoriteController.class})
+@WebMvcTest({ApiKeyController.class, FavoriteController.class,
+        com.example.todoapp.api.ProgressController.class, TodoSseController.class})
 @Import(AuditSecurityConfiguration.class)
 class ApiKeySecurityTests {
     @Autowired MockMvc mvc;
     @MockitoBean ApiKeyService keys;
     @MockitoBean ApiKeyMapper mapper;
     @MockitoBean FavoriteService favorites;
+    @MockitoBean ProgressMapper progress;
+
+    @Test void publicTaskWidgetsWorkWithoutOpeningAuthenticatedApiRoutes() throws Exception {
+        when(progress.categoryProgress()).thenReturn(List.of());
+        mvc.perform(get("/todos/progress"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.overall.total").value(0));
+        mvc.perform(get("/todos/events"))
+                .andExpect(status().isOk()).andExpect(request().asyncStarted())
+                .andExpect(content().contentTypeCompatibleWith("text/event-stream"));
+        mvc.perform(get("/api/todos/progress")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/todos/events")).andExpect(status().isUnauthorized());
+    }
 
     @Test void apiRequiresAuthenticationAndKeyBypassesCsrfOnlyAfterValidation() throws Exception {
         mvc.perform(post("/api/todos/1/favorite").with(csrf())).andExpect(status().isUnauthorized());

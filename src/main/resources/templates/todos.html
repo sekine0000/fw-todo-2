@@ -18,12 +18,12 @@
 <body>
     <div th:replace="~{fragments/theme :: toggle}"></div>
     <div class="container">
-        <p id="todo-live-status" role="status" aria-live="polite" th:attr="data-events-url=@{/api/todos/events}">リアルタイム接続中…</p>
+        <p id="todo-live-status" role="status" aria-live="polite" th:attr="data-events-url=@{/todos/events}">リアルタイム接続中…</p>
         <p><a th:href="@{/weekly-reports}">週次レポート</a></p>
         <p><a th:href="@{/settings/notifications}">通知設定</a></p>
         <p><a th:href="@{/settings/2fa}">二要素認証の設定</a></p>
         <section id="todo-progress" class="todo-progress" th:unless="${trash}"
-                 th:attr="data-url=@{/api/todos/progress}" aria-labelledby="progress-heading">
+                 th:attr="data-url=@{/todos/progress}" aria-labelledby="progress-heading">
             <h2 id="progress-heading">タスクの進捗</h2>
             <p class="progress-note">全カテゴリの親タスクを集計（削除済み・アーカイブ済みを除く）</p>
             <div data-overall></div>

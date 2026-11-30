@@ -18,7 +18,7 @@ import jakarta.annotation.PreDestroy;
 public class TodoSseController {
     private final ConcurrentHashMap<String, SseEmitter> connections = new ConcurrentHashMap<>();
 
-    @GetMapping(value = "/api/todos/events", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @GetMapping(value = {"/api/todos/events", "/todos/events"}, produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public SseEmitter connect() {
         String id = UUID.randomUUID().toString();
         SseEmitter emitter = new SseEmitter(300_000L);

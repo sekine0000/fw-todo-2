@@ -17,7 +17,9 @@
             ] }
         });
         // DOMPurify also protects the editor when reloading untrusted validation input.
-        quill.clipboard.dangerouslyPasteHTML(DOMPurify.sanitize(field.value));
+        // Load initial content without moving focus into the description editor.
+        const initialContent = quill.clipboard.convert({ html: DOMPurify.sanitize(field.value) });
+        quill.setContents(initialContent, 'silent');
         field.disabled = false;
         fallback.disabled = true;
         fallback.hidden = true;
