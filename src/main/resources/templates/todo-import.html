@@ -2,11 +2,13 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/theme :: head}"></th:block>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSV一括インポート</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/theme :: toggle}"></div>
 <main class="container">
     <h1 class="page-title">CSV一括インポート</h1>
     <p>UTF-8のCSV（1MB以下）を選択してください。正常な行のみ未完了タスクとして登録します。</p>

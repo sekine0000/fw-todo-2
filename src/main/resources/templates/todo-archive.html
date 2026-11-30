@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head><meta charset="UTF-8">
+    <th:block th:replace="~{fragments/theme :: head}"></th:block><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>アーカイブ</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
-<body><div class="container">
+<body>
+    <div th:replace="~{fragments/theme :: toggle}"></div><div class="container">
 <h1>完了タスクのアーカイブ</h1>
 <a class="link" th:href="@{/todos}">一覧に戻る</a>
 <p>サブタスクは親タスクとまとめて復元・完全削除されます。</p>

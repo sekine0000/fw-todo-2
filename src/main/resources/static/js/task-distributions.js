@@ -11,7 +11,7 @@
             ctx.save();
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillStyle = '#cbd5e1';
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim();
             ctx.font = 'bold 28px sans-serif';
             ctx.fillText(String(total), x, y - 10);
             ctx.font = '14px sans-serif';

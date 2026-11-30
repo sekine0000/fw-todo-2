@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+<th:block th:fragment="head">
+    <script>
+        (() => {
+            let saved;
+            try { saved = localStorage.getItem('theme'); } catch (error) { /* Storage may be disabled. */ }
+            const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme =
+                saved === 'light' || saved === 'dark' ? saved : (dark ? 'dark' : 'light');
+        })();
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <script defer th:src="@{/js/theme.js}"></script>
+</th:block>
+</head>
+<body>
+    <div th:fragment="toggle" class="theme-toolbar">
+        <button type="button" class="theme-toggle" data-theme-toggle hidden
+                aria-label="ダークモードに切り替え" aria-pressed="false">
+            <span class="material-icons" data-theme-icon aria-hidden="true">dark_mode</span>
+            <span data-theme-label>ダークモード</span>
+        </button>
+    </div>
+</body>
+</html>

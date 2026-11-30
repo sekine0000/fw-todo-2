@@ -2,6 +2,7 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/theme :: head}"></th:block>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ダッシュボード | ToDo</title>
     <link rel="stylesheet" th:href="@{/css/style.css(v='20261126-2')}">
@@ -9,6 +10,7 @@
     <link rel="stylesheet" th:href="@{/css/heatmap.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/theme :: toggle}"></div>
 <main class="container dashboard">
     <nav aria-label="画面の移動"><a class="link" th:href="@{/todos}">タスク一覧</a> <a class="link" th:href="@{/calendar}">カレンダー</a></nav>
     <h1 class="page-title">ダッシュボード</h1>

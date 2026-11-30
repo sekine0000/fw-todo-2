@@ -1,7 +1,7 @@
-.favorite-toggle { border: 0; background: transparent; cursor: pointer; color: #666; padding: .4rem; vertical-align: middle; }
-.favorite-toggle[aria-pressed="true"] { color: #996500; }
+.favorite-toggle { border: 0; background: transparent; cursor: pointer; color: var(--favorite-muted); padding: .4rem; vertical-align: middle; }
+.favorite-toggle[aria-pressed="true"] { color: var(--favorite); }
 .favorite-toggle:disabled { opacity: .5; cursor: default; }
-.favorite-toggle:focus-visible { outline: 2px solid #996500; outline-offset: 2px; }
+.favorite-toggle:focus-visible { outline: 2px solid var(--favorite); outline-offset: 2px; }
 .favorite-toggle.favorite-pop .material-icons { animation: favorite-pop .3s ease; }
 @keyframes favorite-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.5); } }
 @media (prefers-reduced-motion: reduce) { .favorite-toggle.favorite-pop .material-icons { animation: none; } }

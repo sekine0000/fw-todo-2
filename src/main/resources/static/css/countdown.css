@@ -4,9 +4,9 @@
 .countdown-card { border: 1px solid currentColor; border-left-width: 6px; border-radius: 12px; padding: 1rem; animation: countdown-appear .3s ease-out; transition: background-color .3s, color .3s; overflow-wrap: anywhere; }
 .countdown-card h3 { margin-top: 0; }
 .countdown-card a { color: inherit; }
-.countdown-safe { color: #166534; background: #f0fdf4; }
-.countdown-soon { color: #854d0e; background: #fefce8; }
-.countdown-urgent { color: #b91c1c; background: #fef2f2; }
+.countdown-safe { color: var(--safe-text); background: var(--safe-background); }
+.countdown-soon { color: var(--soon-text); background: var(--soon-background); }
+.countdown-urgent { color: var(--urgent-text); background: var(--urgent-background); }
 .countdown-time { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .countdown-state { font-weight: 600; }
 .deadline-toasts { position: fixed; bottom: 1rem; right: 1rem; z-index: 1000; display: grid; gap: .6rem; width: min(380px, calc(100vw - 2rem)); max-height: 60vh; overflow-y: auto; }

@@ -2,6 +2,7 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/theme :: head}"></th:block>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="_csrf" th:content="${_csrf.token}">
     <meta name="_csrf_header" th:content="${_csrf.headerName}">
@@ -11,6 +12,7 @@
     <script defer th:src="@{/js/kanban.js}"></script>
 </head>
 <body>
+    <div th:replace="~{fragments/theme :: toggle}"></div>
 <main class="container kanban-container">
     <h1 class="page-title">カンバンボード</h1>
     <nav aria-label="表示の切り替え">

@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head><meta charset="UTF-8">
+    <th:block th:replace="~{fragments/theme :: head}"></th:block><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>スプリント作成 | ToDo</title><link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/burndown.css}"></head>
-<body><main class="container">
+<body>
+    <div th:replace="~{fragments/theme :: toggle}"></div><main class="container">
     <a class="link" th:href="@{/burndown}">バーンダウンへ戻る</a>
     <h1>スプリント作成</h1>
     <form th:action="@{/sprints}" method="post" th:object="${sprint}">

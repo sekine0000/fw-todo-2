@@ -2,17 +2,18 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/theme :: head}"></th:block>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="_csrf" th:content="${_csrf?.token}">
     <meta name="_csrf_header" th:content="${_csrf?.headerName}">
     <title>やること一覧</title>
     <link rel="stylesheet" th:href="@{/css/style.css(v='20261126-2')}">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <link rel="stylesheet" th:href="@{/css/favorite.css}">
     <link rel="stylesheet" th:href="@{/css/progress.css}">
     <link rel="stylesheet" th:href="@{/css/countdown.css}">
 </head>
 <body>
+    <div th:replace="~{fragments/theme :: toggle}"></div>
     <div class="container">
         <p><a th:href="@{/weekly-reports}">週次レポート</a></p>
         <section id="todo-progress" class="todo-progress" th:unless="${trash}"
