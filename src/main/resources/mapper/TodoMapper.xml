@@ -34,7 +34,7 @@
         </choose>
     </sql>
     <select id="searchCsv" resultType="com.example.todoapp.Todo">
-        SELECT title, category, priority, due_date, completed, completed_at FROM todos
+        SELECT id, title, category, priority, due_date, completed, completed_at FROM todos
         <choose>
             <when test="trash">
                 WHERE <include refid="trashConditions" />

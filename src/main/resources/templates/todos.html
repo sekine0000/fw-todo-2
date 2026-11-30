@@ -11,6 +11,7 @@
     <link rel="stylesheet" th:href="@{/css/favorite.css}">
     <link rel="stylesheet" th:href="@{/css/progress.css}">
     <link rel="stylesheet" th:href="@{/css/countdown.css}">
+    <link rel="stylesheet" th:href="@{/css/export.css}">
 </head>
 <body>
     <div th:replace="~{fragments/theme :: toggle}"></div>
@@ -90,7 +91,14 @@
             <a class="link" th:href="@{/todos(keyword=${keyword}, category=${category}, order='desc', showCompleted=${showCompleted}, trash=${trash ? 1 : null}, favoriteOnly=${favoriteOnly})}">期限が遠い順</a>
         </form>
 
-        <a class="btn" th:href="@{/api/todos.csv(keyword=${keyword}, category=${category}, order=${order}, showCompleted=${showCompleted}, trash=${trash ? 1 : null}, favoriteOnly=${favoriteOnly})}">CSVを書き出す</a>
+        <details class="export-menu">
+            <summary class="btn">ダウンロード ▾</summary>
+            <ul>
+                <li><a th:href="@{/export/excel(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">Excel（.xlsx）</a></li>
+                <li><a th:href="@{/export/pdf(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">PDF（.pdf）</a></li>
+                <li><a th:href="@{/api/todos.csv(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">CSV（.csv）</a></li>
+            </ul>
+        </details>
 
         <p id="todo-empty" th:if="${#lists.isEmpty(todos)}" th:text="${trash ? '削除済みのやることはありません' : 'まだ1件も登録されていません'}"></p>
 

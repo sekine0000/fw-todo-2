@@ -1,0 +1,21 @@
+.export-menu {
+    display: inline-block;
+    position: relative;
+    margin: 0.75rem 0;
+}
+.export-menu summary { cursor: pointer; }
+.export-menu ul {
+    position: absolute;
+    z-index: 20;
+    min-width: 11rem;
+    margin: 0.25rem 0 0;
+    padding: 0.4rem;
+    list-style: none;
+    background: var(--surface, Canvas);
+    color: var(--text, CanvasText);
+    border: 1px solid currentColor;
+    border-radius: 0.4rem;
+    box-shadow: 0 4px 12px #0002;
+}
+.export-menu a { display: block; padding: 0.6rem; color: inherit; }
+.export-menu a:hover, .export-menu a:focus-visible { outline: 2px solid currentColor; }
