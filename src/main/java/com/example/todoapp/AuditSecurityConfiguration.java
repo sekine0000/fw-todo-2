@@ -11,12 +11,15 @@ import org.springframework.security.web.SecurityFilterChain;
 public class AuditSecurityConfiguration {
     @Bean
     @org.springframework.core.annotation.Order(1)
-    SecurityFilterChain auditSecurity(HttpSecurity http) throws Exception {
+    SecurityFilterChain auditSecurity(HttpSecurity http,
+            org.springframework.beans.factory.ObjectProvider<TwoFactorService> twoFactor) throws Exception {
         // Scope security to the new administration area; existing app routes retain their behavior.
-        return http.securityMatcher("/admin/**", "/login", "/logout")
-                .authorizeHttpRequests(auth -> auth.requestMatchers("/login").permitAll()
+        return http.securityMatcher("/admin/**", "/login", "/logout", "/2fa", "/settings/2fa", "/settings/2fa/**")
+                .addFilterBefore(new TwoFactorLogin(), org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class)
+                .authorizeHttpRequests(auth -> auth.requestMatchers("/login", "/2fa").permitAll()
+                        .requestMatchers("/settings/2fa", "/settings/2fa/**").authenticated()
                         .anyRequest().hasRole("ADMIN"))
-                .formLogin(form -> form.defaultSuccessUrl("/admin/audit-logs", false))
+                .formLogin(form -> form.successHandler(TwoFactorLogin.successHandler(twoFactor)))
                 .build();
     }
 
@@ -25,7 +28,8 @@ public class AuditSecurityConfiguration {
     SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
         // Existing public API/MCP clients have no CSRF tokens. Still load the login session
         // so ToDo changes made by signed-in users carry their identity in the audit log.
-        return http.authorizeHttpRequests(auth -> auth.requestMatchers("/share/**").permitAll()
+        return http.addFilterBefore(new TwoFactorLogin(), org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class)
+                .authorizeHttpRequests(auth -> auth.requestMatchers("/share/**").permitAll()
                         .requestMatchers("/todos/*/shares", "/todos/*/shares/**").permitAll()
 
                         .anyRequest().permitAll())

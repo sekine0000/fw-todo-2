@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二要素認証の設定 | ToDo</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><main class="container">
+<h1>二要素認証の設定</h1>
+<p th:if="${message}" th:text="${message}" role="status"></p><p th:if="${error}" th:text="${error}" role="alert"></p>
+<p>現在の状態: <strong th:text="${enabled ? '有効' : '無効'}"></strong></p>
+<p th:unless="${configured}">管理者によるTWO_FACTOR_ENCRYPTION_KEYの設定が必要です。</p>
+<section th:if="${!enabled and configured}">
+<form th:unless="${secret}" method="post" th:action="@{/settings/2fa/setup}"><button type="submit">登録を開始</button></form>
+<div th:if="${secret}">
+<p>Google Authenticatorの「＋」→「QRコードをスキャン」で登録し、10分以内にコードを入力してください。</p>
+<img th:src="${'data:image/png;base64,' + qr}" alt="Google Authenticator登録用QRコード" width="300" height="300">
+<p>手動登録用キー: <code th:text="${secret}"></code>（時間ベース）</p>
+<p>このキーは他人に共有しないでください。端末を紛失した場合は管理者への連絡が必要です。</p>
+<form method="post" th:action="@{/settings/2fa/enable}">
+<label for="enable-code">6桁の認証コード</label><input id="enable-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+<button type="submit">二要素認証を有効にする</button></form>
+</div></section>
+<section th:if="${enabled}">
+<p>無効にするには、未使用の認証コードを入力してください。</p>
+<form method="post" th:action="@{/settings/2fa/disable}">
+<label for="disable-code">6桁の認証コード</label><input id="disable-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+<button type="submit">二要素認証を無効にする</button></form></section>
+<p><a th:href="@{/todos}">ToDo一覧へ戻る</a></p>
+</main></body></html>
