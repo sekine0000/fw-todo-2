@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS saved_searches (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    conditions JSON NOT NULL,
+    use_count BIGINT NOT NULL DEFAULT 0
+);

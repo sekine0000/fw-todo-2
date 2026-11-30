@@ -62,7 +62,7 @@
        th:text="${favoriteOnly ? 'すべて表示' : 'お気に入りのみ表示'}"></a>
 </p>
 <p id="favorite-status" role="status" aria-live="polite"></p>
-<form class="search-bar" method="get" th:action="@{/todos}">
+<form id="todo-search-form" class="search-bar" method="get" th:action="@{/todos}">
             <div>
                 <label class="form-label" for="keyword">やることの名前</label>
                 <input class="form-input" id="keyword" name="keyword" type="text" th:value="${keyword}">
@@ -93,6 +93,19 @@
             <a class="link" th:href="@{/todos(keyword=${keyword}, category=${category}, order='asc', showCompleted=${showCompleted}, trash=${trash ? 1 : null}, favoriteOnly=${favoriteOnly})}">期限が近い順</a>
             <a class="link" th:href="@{/todos(keyword=${keyword}, category=${category}, order='desc', showCompleted=${showCompleted}, trash=${trash ? 1 : null}, favoriteOnly=${favoriteOnly})}">期限が遠い順</a>
         </form>
+
+        <section id="saved-searches" th:attr="data-url=@{/api/saved-searches},data-todos-url=@{/todos}" aria-labelledby="saved-searches-heading">
+            <h2 id="saved-searches-heading">保存済み検索（使用頻度順）</h2>
+            <form id="save-search-form">
+                <label for="saved-search-name">検索名</label>
+                <input id="saved-search-name" class="form-input" type="text" maxlength="100" required placeholder="例：未完了の開発タスク">
+                <button class="btn" type="submit">現在の検索条件を保存</button>
+            </form>
+            <p>上の検索欄の条件を保存します。</p>
+            <p id="saved-search-status" role="status" aria-live="polite"></p>
+            <ul id="saved-search-list"></ul>
+        </section>
+        <script th:src="@{/js/saved-searches.js}" defer></script>
 
         <details class="export-menu">
             <summary class="btn">ダウンロード ▾</summary>
