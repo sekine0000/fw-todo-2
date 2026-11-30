@@ -73,9 +73,9 @@
             };
             link('', data.title, cell(''));
             cell(data.category);
-            cell('中');
+            cell('中').style.color = 'var(--label-display-priority-medium)';
             cell('');
-            cell('未完了');
+            cell('未完了').style.color = 'var(--label-display-status-todo)';
             const actions = cell('');
             link('/edit', '編集', actions);
             link('/delete', '削除', actions);

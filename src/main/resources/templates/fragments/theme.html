@@ -2,6 +2,9 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
 <th:block th:fragment="head">
+    <style th:inline="css">:root { /*[(${labelColorStyle})]*/ }</style>
+
+
     <script>
         (() => {
             let saved;
@@ -11,13 +14,14 @@
                 saved === 'light' || saved === 'dark' ? saved : (dark ? 'dark' : 'light');
         })();
     </script>
+    <link rel="stylesheet" th:href="@{/css/label-colors.css}">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <script defer th:src="@{/js/theme.js}"></script>
     <script defer th:src="@{/js/todo-notifications.js}" th:attr="data-reminders-url=@{/api/todos/reminders},data-todos-url=@{/todos/}"></script>
 </th:block>
 </head>
 <body>
-    <div th:fragment="toggle" class="theme-toolbar">
+    <div th:fragment="toggle" class="theme-toolbar"><a th:href="@{/settings/label-colors}">ラベル色設定</a>
         <button type="button" class="theme-toggle" data-theme-toggle hidden
                 aria-label="ダークモードに切り替え" aria-pressed="false">
             <span class="material-icons" data-theme-icon aria-hidden="true">dark_mode</span>

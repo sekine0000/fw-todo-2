@@ -29,7 +29,7 @@
         </p>
         <p class="confirm-value">
             <strong>優先度：</strong>
-            <span th:text="${todo.priority == null ? '（入力なし）' : (todo.priority == 1 ? '高' : (todo.priority == 2 ? '中' : '低'))}"></span>
+            <span th:style="${'color:var(--label-display-priority-' + (todo.priority == 1 ? 'high' : (todo.priority == 2 ? 'medium' : 'low')) + ')'}" th:text="${todo.priority == null ? '（入力なし）' : (todo.priority == 1 ? '高' : (todo.priority == 2 ? '中' : '低'))}"></span>
         </p>
         <p class="confirm-value">
             <strong>期限：</strong>

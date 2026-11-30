@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer"><title>共有タスク</title>
+    <th:block th:replace="~{fragments/theme :: head}"></th:block>
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/memo.css}">
 </head>
-<body><main class="container">
+<body><div th:replace="~{fragments/theme :: toggle}"></div><main class="container">
     <p>共有タスク（読み取り専用）</p>
     <h1 th:text="${todo.title}"></h1>
     <p th:text="${todo.detail}"></p>
     <p>カテゴリ: <span th:text="${todo.category}"></span></p>
     <p>期限: <span th:text="${todo.dueDate}"></span></p>
-    <p>状態: <span th:text="${todo.completed == true ? '完了' : '未完了'}"></span></p>
+    <p>状態: <span th:style="${'color:var(--label-display-status-' + (todo.completed == true ? 'done' : 'todo') + ')'}" th:text="${todo.completed == true ? '完了' : '未完了'}"></span></p>
     <div class="memo-content" th:utext="${memoHtml}"></div>
 </main></body></html>

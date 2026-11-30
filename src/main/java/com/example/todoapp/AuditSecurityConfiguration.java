@@ -27,10 +27,13 @@ public class AuditSecurityConfiguration {
         // so ToDo changes made by signed-in users carry their identity in the audit log.
         return http.authorizeHttpRequests(auth -> auth.requestMatchers("/share/**").permitAll()
                         .requestMatchers("/todos/*/shares", "/todos/*/shares/**").permitAll()
+
                         .anyRequest().permitAll())
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(
                         new org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint("/login")))
                 .csrf(csrf -> csrf.requireCsrfProtectionMatcher(request ->
+                        (("PUT".equals(request.getMethod()) || "DELETE".equals(request.getMethod()))
+                          && request.getRequestURI().substring(request.getContextPath().length()).matches("/api/label-colors(?:/.*)?")) ||
                         ("POST".equals(request.getMethod())
                                 && request.getRequestURI().substring(request.getContextPath().length()).startsWith("/api/undo/"))
                         ||

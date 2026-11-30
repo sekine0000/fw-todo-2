@@ -1,0 +1,25 @@
+:root {
+    --label-display-priority-high: var(--label-priority-high, #b91c1c);
+    --label-display-priority-low: var(--label-priority-low, #166534);
+    --label-display-priority-medium: var(--label-priority-medium, #854d0e);
+    --label-display-status-done: var(--label-status-done, #15803d);
+    --label-display-status-progress: var(--label-status-progress, #1d4ed8);
+    --label-display-status-todo: var(--label-status-todo, #475569);
+}
+
+[data-theme="dark"] {
+    --label-display-priority-high: color-mix(in srgb, var(--label-priority-high, #b91c1c), white 60%);
+    --label-display-priority-low: color-mix(in srgb, var(--label-priority-low, #166534), white 60%);
+    --label-display-priority-medium: color-mix(in srgb, var(--label-priority-medium, #854d0e), white 60%);
+    --label-display-status-done: color-mix(in srgb, var(--label-status-done, #15803d), white 60%);
+    --label-display-status-progress: color-mix(in srgb, var(--label-status-progress, #1d4ed8), white 60%);
+    --label-display-status-todo: color-mix(in srgb, var(--label-status-todo, #475569), white 60%);
+}
+
+.todo-label { font-weight: bold; }
+.todo-table .priority-mark { color: var(--label-display-priority-high, #b91c1c); }
+.label-color-row { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.label-color-row label { min-width: 10rem; }
+.kanban-column[data-status="TODO"] { --status-color: var(--label-display-status-todo, #475569) !important; }
+.kanban-column[data-status="IN_PROGRESS"] { --status-color: var(--label-display-status-progress, #1d4ed8) !important; }
+.kanban-column[data-status="DONE"] { --status-color: var(--label-display-status-done, #15803d) !important; }
