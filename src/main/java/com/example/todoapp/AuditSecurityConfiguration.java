@@ -28,6 +28,9 @@ public class AuditSecurityConfiguration {
         return http.authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
                 .csrf(csrf -> csrf.requireCsrfProtectionMatcher(request ->
                         ("POST".equals(request.getMethod())
+                                && request.getRequestURI().substring(request.getContextPath().length())
+                                        .matches("/api/todos/[^/]+/favorite"))
+                        || ("POST".equals(request.getMethod())
                                 && (request.getContextPath() + "/api/todo").equals(request.getRequestURI()))
                         || ("PATCH".equals(request.getMethod())
                                 && request.getRequestURI().substring(request.getContextPath().length())

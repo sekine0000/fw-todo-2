@@ -26,6 +26,13 @@ import jakarta.validation.Valid;
 public class HomeController {
 
     private final TodoService todoService;
+    @org.springframework.beans.factory.annotation.Autowired
+    private FavoriteMapper favorites;
+
+    public String todos(String keyword, String category, String order, boolean showCompleted,
+            int page, String trash, Model model) {
+        return todos(keyword, category, order, showCompleted, page, trash, false, model);
+    }
 
     /**
      * 依存するサービスまたはマッパーを受け取って構築する。
@@ -77,16 +84,22 @@ public class HomeController {
             @RequestParam(defaultValue = "manual") String order,
             @RequestParam(defaultValue = "false") boolean showCompleted,
             @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "") String trash, Model model) {
+            @RequestParam(defaultValue = "") String trash,
+            @RequestParam(defaultValue = "false") boolean favoriteOnly, Model model) {
         boolean showTrash = "1".equals(trash);
+        boolean filterFavorites = favoriteOnly && !showTrash;
+        model.addAttribute("favoriteOnly", filterFavorites);
+        model.addAttribute("favoriteIds", favorites == null ? List.of() : favorites.ids());
         String selectedOrder = "manual".equals(order) ? "manual" : ("desc".equals(order) ? "desc" : "asc");
-        long total = showTrash ? todoService.countTrash(keyword, category)
+        long total = filterFavorites ? favorites.count(keyword, category, showCompleted)
+                : showTrash ? todoService.countTrash(keyword, category)
                 : todoService.count(keyword, category, showCompleted);
         long totalPages = Math.max(1, (total + 9) / 10);
         long currentPage = Math.min(Math.max(1, page), totalPages);
 
         model.addAttribute("trash", showTrash);
-        List<Todo> todos = showTrash
+        List<Todo> todos = filterFavorites
+                ? favorites.searchPage(keyword, category, showCompleted, selectedOrder, (currentPage - 1) * 10) : showTrash
                 ? todoService.searchTrashPage(keyword, category, selectedOrder, (currentPage - 1) * 10)
                 : todoService.searchPage(keyword, category, selectedOrder, showCompleted,
                 (currentPage - 1) * 10);

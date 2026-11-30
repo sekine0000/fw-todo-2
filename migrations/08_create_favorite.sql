@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS favorite (
+    todo_id BIGINT UNSIGNED NOT NULL,
+    PRIMARY KEY (todo_id),
+    CONSTRAINT fk_favorite_todo FOREIGN KEY (todo_id) REFERENCES todos(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4;

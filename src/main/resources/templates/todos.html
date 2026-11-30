@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="_csrf" th:content="${_csrf.token}">
-    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <meta name="_csrf" th:content="${_csrf?.token}">
+    <meta name="_csrf_header" th:content="${_csrf?.headerName}">
     <title>やること一覧</title>
     <link rel="stylesheet" th:href="@{/css/style.css(v='20261126-2')}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" th:href="@{/css/favorite.css}">
     <link rel="stylesheet" th:href="@{/css/progress.css}">
     <link rel="stylesheet" th:href="@{/css/countdown.css}">
 </head>
@@ -48,7 +50,13 @@
         <a class="link" th:href="@{/dashboard}">ダッシュボード</a>
         <a class="link" th:href="@{/burndown}">バーンダウン</a>
 
-        <form class="search-bar" method="get" th:action="@{/todos}">
+<p th:unless="${trash}">
+    <a class="btn sub" th:attr="aria-pressed=${favoriteOnly}"
+       th:href="@{/todos(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},favoriteOnly=${!favoriteOnly})}"
+       th:text="${favoriteOnly ? 'すべて表示' : 'お気に入りのみ表示'}"></a>
+</p>
+<p id="favorite-status" role="status" aria-live="polite"></p>
+<form class="search-bar" method="get" th:action="@{/todos}">
             <div>
                 <label class="form-label" for="keyword">やることの名前</label>
                 <input class="form-input" id="keyword" name="keyword" type="text" th:value="${keyword}">
@@ -67,6 +75,7 @@
             </div>
 
             <input th:if="${trash}" name="trash" type="hidden" value="1">
+            <input name="favoriteOnly" type="hidden" th:value="${favoriteOnly}">
             <input name="order" type="hidden" th:value="${order}">
             <label for="showCompleted" th:unless="${trash}">
                 <input id="showCompleted" name="showCompleted" type="checkbox" value="true" th:checked="${showCompleted}">
@@ -74,12 +83,12 @@
             </label>
             <button class="btn" type="submit">絞り込む</button>
 
-            <a class="link" th:unless="${trash}" th:href="@{/todos(keyword=${keyword}, category=${category}, order='manual', showCompleted=${showCompleted})}">手動順</a>
-            <a class="link" th:href="@{/todos(keyword=${keyword}, category=${category}, order='asc', showCompleted=${showCompleted}, trash=${trash ? 1 : null})}">期限が近い順</a>
-            <a class="link" th:href="@{/todos(keyword=${keyword}, category=${category}, order='desc', showCompleted=${showCompleted}, trash=${trash ? 1 : null})}">期限が遠い順</a>
+            <a class="link" th:unless="${trash}" th:href="@{/todos(keyword=${keyword}, category=${category}, order='manual', showCompleted=${showCompleted}, favoriteOnly=${favoriteOnly})}">手動順</a>
+            <a class="link" th:href="@{/todos(keyword=${keyword}, category=${category}, order='asc', showCompleted=${showCompleted}, trash=${trash ? 1 : null}, favoriteOnly=${favoriteOnly})}">期限が近い順</a>
+            <a class="link" th:href="@{/todos(keyword=${keyword}, category=${category}, order='desc', showCompleted=${showCompleted}, trash=${trash ? 1 : null}, favoriteOnly=${favoriteOnly})}">期限が遠い順</a>
         </form>
 
-        <a class="btn" th:href="@{/api/todos.csv(keyword=${keyword}, category=${category}, order=${order}, showCompleted=${showCompleted}, trash=${trash ? 1 : null})}">CSVを書き出す</a>
+        <a class="btn" th:href="@{/api/todos.csv(keyword=${keyword}, category=${category}, order=${order}, showCompleted=${showCompleted}, trash=${trash ? 1 : null}, favoriteOnly=${favoriteOnly})}">CSVを書き出す</a>
 
         <p id="todo-empty" th:if="${#lists.isEmpty(todos)}" th:text="${trash ? '削除済みのやることはありません' : 'まだ1件も登録されていません'}"></p>
 
@@ -140,7 +149,11 @@
                         <input class="todo-select" type="checkbox" name="ids" th:value="${todo.id}"
                                form="bulk-delete-form" th:attr="aria-label=${todo.title + 'を選択'}">
                     </td>
-                    <td><a th:unless="${trash}" th:href="@{/todos/{id}(id=${todo.id})}" th:text="${todo.title}"></a><span th:if="${trash}" th:text="${todo.title}"></span></td>
+                    <td>
+    <button th:unless="${trash}" class="favorite-toggle" type="button"
+            th:attr="data-url=@{/api/todos/{id}/favorite(id=${todo.id})},aria-pressed=${favoriteIds.contains(todo.id)},aria-label=${todo.title + 'のお気に入り切り替え'}">
+        <span class="material-icons" aria-hidden="true" th:text="${favoriteIds.contains(todo.id) ? 'star' : 'star_border'}">star_border</span>
+    </button><a th:unless="${trash}" th:href="@{/todos/{id}(id=${todo.id})}" th:text="${todo.title}"></a><span th:if="${trash}" th:text="${todo.title}"></span></td>
                     <td th:text="${todo.category}"></td>
                     <td>
                         <span th:text="${todo.priority == 1 ? '高' : (todo.priority == 2 ? '中' : (todo.priority == 3 ? '低' : ''))}"></span>
@@ -179,11 +192,12 @@
             <th:block th:each="number : ${#numbers.sequence(1, totalPages)}">
                 <span class="btn" aria-current="page" th:if="${number == currentPage}" th:text="${number}"></span>
                 <a class="btn sub" th:unless="${number == currentPage}"
-                   th:href="@{/todos(keyword=${keyword}, category=${category}, order=${order}, showCompleted=${showCompleted}, page=${number}, trash=${trash ? 1 : null})}"
+                   th:href="@{/todos(keyword=${keyword}, category=${category}, order=${order}, showCompleted=${showCompleted}, page=${number}, trash=${trash ? 1 : null}, favoriteOnly=${favoriteOnly})}"
                    th:text="${number}"></a>
             </th:block>
         </nav>
     </div>
+    <script th:src="@{/js/todo-favorite.js}" defer></script>
     <script th:src="@{/js/todo-progress.js}" defer></script>
     <script th:src="@{/js/todo-countdown.js}" defer></script>
     <script th:src="@{/js/todo-reorder.js}" defer></script>
