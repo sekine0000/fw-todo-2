@@ -7,6 +7,8 @@
     <title>やることを登録</title>
     <link rel="stylesheet" href="/css/style.css?v=20261126-1">
     <link rel="stylesheet" th:href="@{/css/memo.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css">
+    <link rel="stylesheet" th:href="@{/css/rich-text.css}">
 </head>
 <body>
     <div th:replace="~{fragments/theme :: toggle}"></div>
@@ -20,9 +22,11 @@
                 <p class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
             </div>
 
-            <div class="form-row">
-                <label class="form-label" for="detail">メモ</label>
-                <input class="form-input" type="text" id="detail" th:field="*{detail}">
+            <div class="form-row" data-rich-text-editor>
+                <label class="form-label" for="detail-fallback">タスク説明</label>
+                <input type="hidden" id="detail" th:field="*{detail}" data-rich-text-field disabled>
+                <textarea class="form-input" id="detail-fallback" name="detail" data-rich-text-fallback th:text="*{detail}" aria-label="タスク説明（HTML）"></textarea>
+                <div data-rich-text-surface></div>
                 <p class="error" th:if="${#fields.hasErrors('detail')}" th:errors="*{detail}"></p>
             </div>
 
@@ -90,5 +94,7 @@
     <script th:src="@{/vendor/marked-18.3.0.js}" defer></script>
     <script th:src="@{/vendor/purify-3.5.0.min.js}" defer></script>
     <script th:src="@{/js/todo-memo.js}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js" defer></script>
+    <script th:src="@{/js/todo-rich-text.js}" defer></script>
 </body>
 </html>

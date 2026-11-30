@@ -26,6 +26,7 @@ public class SubtaskController {
         var children = service.subtasks(id);
         long completed = children.stream().filter(t -> Boolean.TRUE.equals(t.getCompleted())).count();
         model.addAttribute("todo", todo);
+        model.addAttribute("detailHtml", RichTextHtml.sanitize(todo.getDetail()));
         model.addAttribute("memoHtml", markdownMemo.render(todo.getMemo()));
         model.addAttribute("subtasks", children);
         model.addAttribute("completedCount", completed);

@@ -3,7 +3,7 @@ CREATE TABLE todos (
     parent_id BIGINT UNSIGNED NULL,
     display_order INT NOT NULL DEFAULT 2147483647,
     title VARCHAR(255) NOT NULL,
-    detail VARCHAR(255) NULL,
+    detail TEXT NULL,
     memo TEXT NULL,
     category VARCHAR(255) NOT NULL,
     priority INT NOT NULL DEFAULT 2,

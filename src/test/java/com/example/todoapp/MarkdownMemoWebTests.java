@@ -33,6 +33,17 @@ class MarkdownMemoWebTests {
 
     @ParameterizedTest
     @ValueSource(strings = {"/todos/confirm", "/todos/1/confirm"})
+    void richDescriptionConfirmationSanitizesMarkup(String path) throws Exception {
+        mvc.perform(post(path).param("title", "Task").param("category", "デザイン")
+                        .param("priority", "2").param("detail", "<h2>説明</h2><script>attack()</script>"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("<h2>説明</h2>")))
+                .andExpect(content().string(not(containsString("<script>attack()</script>"))))
+                .andExpect(content().string(containsString("name=\"detail\"")));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/todos/confirm", "/todos/1/confirm"})
     void confirmsSanitizedHtmlAndPreservesEscapedSource(String path) throws Exception {
         mvc.perform(post(path).param("title", "Task").param("category", "デザイン")
                         .param("priority", "2").param("memo", "**hello**\n<script>alert(1)</script>"))
@@ -78,11 +89,14 @@ class MarkdownMemoWebTests {
         todo.setId(1L);
         todo.setCompleted(false);
         todo.setMemo("**詳細**\n\n<img src=x onerror=alert(1)>");
+        todo.setDetail("<h2>説明</h2><script>attack()</script>");
         when(service.findById(1L)).thenReturn(todo);
         when(service.subtasks(1L)).thenReturn(java.util.List.of());
         mvc.perform(get("/todos/1"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("<strong>詳細</strong>")))
+                .andExpect(content().string(containsString("<h2>説明</h2>")))
+                .andExpect(content().string(not(containsString("<script>attack()</script>"))))
                 .andExpect(content().string(not(containsString("onerror"))));
     }
 }

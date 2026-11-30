@@ -1,0 +1,67 @@
+[data-rich-text-surface] .ql-editor { min-height: 180px; }
+.rich-text-content { overflow-wrap: anywhere; }
+.rich-text-content pre { white-space: pre-wrap; padding: 1em; background: #202530; color: #f5f5f5; }
+.rich-text-content ul, .rich-text-content ol { padding-left: 2em; }
+
+/* Quill Snow uses fixed dark icon colors; follow the app's active theme. */
+[data-rich-text-editor] .ql-toolbar.ql-snow,
+[data-rich-text-editor] .ql-container.ql-snow {
+    border-color: var(--border);
+    color: var(--text);
+}
+[data-rich-text-editor] .ql-toolbar.ql-snow {
+    background: var(--surface);
+}
+[data-rich-text-editor] .ql-container.ql-snow {
+    background: var(--background);
+}
+[data-rich-text-editor] .ql-snow .ql-picker,
+[data-rich-text-editor] .ql-snow button {
+    color: var(--text);
+}
+[data-rich-text-editor] .ql-snow .ql-stroke {
+    stroke: currentColor;
+}
+[data-rich-text-editor] .ql-snow .ql-fill,
+[data-rich-text-editor] .ql-snow .ql-stroke.ql-fill {
+    fill: currentColor;
+}
+[data-rich-text-editor] .ql-snow .ql-picker-options,
+[data-rich-text-editor] .ql-snow .ql-tooltip {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    box-shadow: 0 2px 8px #0003;
+}
+[data-rich-text-editor] .ql-snow .ql-tooltip input[type="text"] {
+    background: var(--background);
+    color: var(--text);
+    border-color: var(--border);
+}
+[data-rich-text-editor] .ql-snow button:hover,
+[data-rich-text-editor] .ql-snow button:focus-visible,
+[data-rich-text-editor] .ql-snow button.ql-active,
+[data-rich-text-editor] .ql-snow .ql-picker-label:hover,
+[data-rich-text-editor] .ql-snow .ql-picker-label.ql-active,
+[data-rich-text-editor] .ql-snow .ql-picker-item:hover,
+[data-rich-text-editor] .ql-snow .ql-picker-item.ql-selected,
+[data-rich-text-editor] .ql-snow .ql-tooltip a {
+    color: var(--accent);
+}
+[data-rich-text-editor] .ql-snow button:hover,
+[data-rich-text-editor] .ql-snow button.ql-active {
+    background: var(--surface-hover);
+}
+[data-rich-text-editor] .ql-snow button:focus-visible,
+[data-rich-text-editor] .ql-snow .ql-picker-label:focus-visible,
+[data-rich-text-editor] .ql-snow .ql-picker-item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+[data-rich-text-editor] .ql-snow .ql-picker.ql-expanded .ql-picker-label {
+    color: var(--text);
+    border-color: var(--border);
+}
+[data-rich-text-editor] .ql-snow .ql-editor.ql-blank::before {
+    color: var(--text-muted);
+}

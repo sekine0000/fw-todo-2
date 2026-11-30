@@ -181,6 +181,7 @@ public class HomeController {
             return "create";
         }
 
+        model.addAttribute("detailHtml", RichTextHtml.sanitize(todo.getDetail()));
         model.addAttribute("memoHtml", markdownMemo.render(todo.getMemo()));
         return "create-confirm";
     }
@@ -252,6 +253,7 @@ public class HomeController {
             return "edit";
         }
 
+        model.addAttribute("detailHtml", RichTextHtml.sanitize(todo.getDetail()));
         model.addAttribute("memoHtml", markdownMemo.render(todo.getMemo()));
         return "edit-confirm";
     }

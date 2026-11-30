@@ -25,8 +25,8 @@ public class TodoRequest {
     @Size(max = 255, message = "やることは255文字以内で入力してください")
     private String title;
 
-    /** 任意のメモ。最大255文字。 */
-    @Size(max = 255, message = "メモは255文字以内で入力してください")
+    /** 任意の説明HTML。最大16000文字。 */
+    @Size(max = 16000, message = "説明HTMLは16000文字以内で入力してください")
     private String detail;
 
     /** Markdown source, retained for editing. */

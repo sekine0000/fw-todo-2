@@ -163,6 +163,7 @@ public class TodoService {
      */
     @Auditable(action = "CREATE")
     public void create(Todo todo) {
+        todo.setDetail(RichTextHtml.sanitize(todo.getDetail()));
         if (todo.getParentId() != null) lockParent(todo.getParentId());
         todoMapper.insert(todo);
         if (todo.getParentId() != null) refreshParent(todo.getParentId());
@@ -174,6 +175,7 @@ public class TodoService {
     /** CSVで検証済みのタスクを一括登録し、同じトランザクションで履歴を残す。 */
     public void createBatch(List<Todo> todos) {
         if (todos.isEmpty()) return;
+        todos.forEach(todo -> todo.setDetail(RichTextHtml.sanitize(todo.getDetail())));
         todoMapper.insertBatch(todos);
         todos.forEach(todo -> {
             historyMapper.insert(todo.getId(), "CREATE");
@@ -234,6 +236,7 @@ public class TodoService {
      */
     @Auditable(action = "UPDATE")
     public void update(Todo todo) {
+        todo.setDetail(RichTextHtml.sanitize(todo.getDetail()));
         Todo stored = todoMapper.findById(todo.getId());
         if (stored != null) {
             if (stored.getParentId() != null) lockParent(stored.getParentId());

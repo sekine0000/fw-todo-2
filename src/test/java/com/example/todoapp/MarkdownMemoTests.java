@@ -49,6 +49,9 @@ class MarkdownMemoTests {
         var initializer = new MemoSchemaInitializer(ds);
         initializer.afterPropertiesSet();
         initializer.afterPropertiesSet();
+        var richTextInitializer = new RichTextSchemaInitializer(ds);
+        richTextInitializer.afterPropertiesSet();
+        richTextInitializer.afterPropertiesSet();
         assertThat(jdbc.queryForObject("SELECT detail FROM todos WHERE id=1", String.class)).isEqualTo("legacy note");
         assertThat(jdbc.queryForObject("SELECT memo FROM todos WHERE id=1", String.class)).isNull();
         var factory = new SqlSessionFactoryBean();
@@ -65,7 +68,9 @@ class MarkdownMemoTests {
         todo.setCompleted(false);
         String source = "## メモ\n\n**太字**\n- 項目\n".repeat(100) + "<script>alert(1)</script>";
         todo.setMemo(source);
+        todo.setDetail("<p><strong>説明</strong></p>".repeat(100));
         mapper.insert(todo);
+        assertThat(mapper.findById(todo.getId()).getDetail()).isEqualTo(todo.getDetail());
         assertThat(mapper.findById(todo.getId()).getMemo()).isEqualTo(source);
         todo.setMemo("updated\n\n[link](https://example.com)");
         mapper.update(todo);

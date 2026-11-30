@@ -7,6 +7,7 @@
     <title>登録内容の確認</title>
     <link rel="stylesheet" href="/css/style.css?v=20261126-1">
     <link rel="stylesheet" th:href="@{/css/memo.css}">
+    <link rel="stylesheet" th:href="@{/css/rich-text.css}">
 </head>
 <body>
     <div th:replace="~{fragments/theme :: toggle}"></div>
@@ -18,9 +19,10 @@
             <span th:text="${#strings.isEmpty(todo.title) ? '（入力なし）' : todo.title}"></span>
         </p>
         <p class="confirm-value">
-            <strong>メモ：</strong>
-            <span th:text="${#strings.isEmpty(todo.detail) ? '（入力なし）' : todo.detail}"></span>
+            <strong>タスク説明：</strong>
+            <span th:if="${#strings.isEmpty(todo.detail)}">（入力なし）</span>
         </p>
+        <div class="rich-text-content" th:utext="${detailHtml}"></div>
         <p class="confirm-value">
             <strong>ジャンル：</strong>
             <span th:text="${#strings.isEmpty(todo.category) ? '（入力なし）' : todo.category}"></span>
