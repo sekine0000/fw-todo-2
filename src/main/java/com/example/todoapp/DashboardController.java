@@ -11,13 +11,13 @@ public class DashboardController {
 
     public DashboardController(DashboardService service) { this.service = service; }
 
-    @GetMapping("/api/dashboard/categories")
+    @GetMapping({"/api/dashboard/categories", "/ui-api/dashboard/categories"})
     @org.springframework.web.bind.annotation.ResponseBody
     public java.util.List<DashboardMapper.CategoryCount> categories() {
         return service.categoryCounts();
     }
 
-    @GetMapping("/api/dashboard/priorities")
+    @GetMapping({"/api/dashboard/priorities", "/ui-api/dashboard/priorities"})
     @org.springframework.web.bind.annotation.ResponseBody
     public java.util.List<DashboardService.PriorityCount> priorities() {
         return service.priorityCounts();

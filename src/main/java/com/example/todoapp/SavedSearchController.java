@@ -9,7 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/saved-searches")
+@RequestMapping({"/api/saved-searches", "/ui-api/saved-searches"})
 public class SavedSearchController {
     private final SavedSearchService service;
     public SavedSearchController(SavedSearchService service) { this.service = service; }

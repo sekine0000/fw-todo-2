@@ -32,7 +32,7 @@
         <h3>変更前</h3><pre th:text="${history.beforeData}"></pre>
         <h3>変更後</h3><pre th:text="${history.afterData}"></pre>
       </details>
-      <button class="btn" th:if="${history.undoable}" th:attr="data-undo-url=@{/api/undo/{id}(id=${history.id})}" type="button">Undo（元に戻す）</button>
+      <button class="btn" th:if="${history.undoable}" th:attr="data-undo-url=@{/ui-api/undo/{id}(id=${history.id})}" type="button">Undo（元に戻す）</button>
       <span th:unless="${history.undoable}" th:text="${history.undone ? '元に戻しました' : '有効期限切れ'}"></span>
     </li>
   </ol>

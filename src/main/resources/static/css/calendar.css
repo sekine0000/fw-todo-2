@@ -3,7 +3,7 @@
 .calendar-page .calendar-nav a { display: inline-block; margin: 0; padding: 6px 14px; text-decoration: none; border-radius: 6px; }
 .calendar-page .calendar-nav a:hover { background: var(--surface-hover); }
 .calendar-page .calendar-nav a[aria-current="page"] { background: var(--surface); color: var(--text); font-weight: 700; }
-.calendar-scroll { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: 10px; }
+.calendar-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: 10px; }
 .calendar-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .calendar-page .calendar-table { min-width: 600px; border-style: hidden; }
 .calendar-page .calendar-table th, .calendar-page .calendar-table td { border-color: var(--border-subtle); }
@@ -20,4 +20,6 @@
 .calendar-holiday-name { font-size: 12px; color: var(--danger); overflow-wrap: anywhere; }
 @media (max-width: 640px) {
     .calendar-page .calendar-table td { height: 90px; }
+    .calendar-page .calendar-nav-group { flex-wrap: wrap; }
+    .calendar-page .calendar-nav a { padding: 10px 12px; }
 }

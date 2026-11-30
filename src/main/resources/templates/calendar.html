@@ -35,7 +35,7 @@
                 <a class="link" th:href="@{/calendar(view=week,date=${anchor})}" th:attr="aria-current=${weekView ? 'page' : null}">週表示</a>
             </div>
         </nav>
-        <div class="calendar-scroll" role="region" aria-label="カレンダーの日付とタスク" tabindex="0">
+        <p class="scroll-hint">カレンダーは左右にスクロールできます。</p><div class="calendar-scroll" role="region" aria-label="カレンダーの日付とタスク" tabindex="0">
         <table class="calendar-table" th:attr="data-from=${firstDay},data-to=${lastDay},data-view=${weekView ? 'week' : 'month'},data-todos-url=@{/calendar/todos},data-holidays-url=@{/calendar/holidays},data-weather-url=@{/calendar/weather},data-task-url=@{/todos/}" th:aria-label="${calendarTitle + 'のカレンダー'}">
             <thead>
                 <tr>

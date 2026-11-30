@@ -40,7 +40,9 @@
         try {
             const response = await fetch(body.dataset.reorderUrl, {
                 method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json',
+                    [document.querySelector('meta[name="_csrf_header"]').content]:
+                        document.querySelector('meta[name="_csrf"]').content },
                 body: JSON.stringify({ ids: rows.map(row => Number(row.dataset.id)) })
             });
             if (!response.ok) throw new Error('Save failed');

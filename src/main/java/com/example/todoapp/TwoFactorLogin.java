@@ -60,7 +60,7 @@ public final class TwoFactorLogin extends OncePerRequestFilter {
                 response.sendRedirect(request.getContextPath() + "/login?expired"); return;
             }
             if (!path.equals("/2fa") && !path.equals("/logout") && !path.equals("/login")
-                    && !(request.getMethod().equals("GET") && path.equals("/css/style.css"))) {
+                    && !(request.getMethod().equals("GET") && java.util.Set.of("/css/style.css", "/css/label-colors.css", "/js/theme.js").contains(path))) {
                 response.sendRedirect(request.getContextPath() + "/2fa"); return;
             }
         }

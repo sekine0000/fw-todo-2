@@ -15,7 +15,7 @@ public class OperationHistoryController {
         model.addAttribute("page", Math.max(0, page));
         return "operation-history";
     }
-    @PostMapping("/api/undo/{historyId}")
+    @PostMapping({"/api/undo/{historyId}", "/ui-api/undo/{historyId}"})
     @ResponseBody
     public ResponseEntity<Void> undo(@PathVariable Long historyId) {
         history.undo(historyId);

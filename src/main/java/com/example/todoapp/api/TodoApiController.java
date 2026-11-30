@@ -42,7 +42,7 @@ public class TodoApiController {
             @jakarta.validation.constraints.Size(max = 255, message = "タイトルは255文字以内で入力してください")
             String title) {}
 
-    @PostMapping("/api/todo")
+    @PostMapping({"/api/todo", "/ui-api/todo"})
     public ResponseEntity<TodoDto> quickCreate(@Valid @RequestBody QuickCreateRequest request) {
         Todo todo = new Todo();
         todo.setTitle(request.title().strip());
@@ -56,13 +56,15 @@ public class TodoApiController {
 
     public record ReorderRequest(List<Long> ids) {}
 
-    @PutMapping("/api/todo/reorder")
+    @PutMapping({"/api/todo/reorder", "/ui-api/todo/reorder"})
     public ResponseEntity<Void> reorder(@RequestBody ReorderRequest request) {
         todoService.reorder(request.ids());
         return ResponseEntity.noContent().build();
     }
 
     private final TodoService todoService;
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.example.todoapp.FavoriteMapper favorites;
 
     /**
      * 依存するサービスまたはマッパーを受け取って構築する。
@@ -108,17 +110,21 @@ public class TodoApiController {
      * @param trash ごみ箱の指定。画面・APIでは {@code 1}、サービスでは {@code true}
      * @return 処理結果とHTTPステータスを含むレスポンス
      */
-    @GetMapping(value = "/api/todos.csv", produces = "text/csv;charset=UTF-8")
+    @GetMapping(value = {"/api/todos.csv", "/ui-api/todos.csv"}, produces = "text/csv;charset=UTF-8")
     public ResponseEntity<byte[]> csv(
             @RequestParam(name = "keyword", defaultValue = "") String keyword,
             @RequestParam(name = "category", defaultValue = "") String category,
             @RequestParam(name = "order", defaultValue = "asc") String order,
             @RequestParam(name = "showCompleted", defaultValue = "false") boolean showCompleted,
-            @RequestParam(name = "trash", defaultValue = "") String trash) {
+            @RequestParam(name = "trash", defaultValue = "") String trash,
+            @RequestParam(name = "favoriteOnly", defaultValue = "false") boolean favoriteOnly) {
         StringBuilder csv = new StringBuilder("\uFEFF");
         appendCsvRow(csv, "やること", "ジャンル", "優先度", "期限", "状態");
+        var favoriteIds = favoriteOnly && !"1".equals(trash)
+                ? new java.util.HashSet<>(favorites.ids()) : null;
         for (Todo todo : todoService.searchCsv(keyword, category,
                 "manual".equals(order) ? "manual" : ("desc".equals(order) ? "desc" : "asc"), showCompleted, "1".equals(trash))) {
+            if (favoriteIds != null && !favoriteIds.contains(todo.getId())) continue;
             String priority = Integer.valueOf(1).equals(todo.getPriority()) ? "高"
                     : Integer.valueOf(2).equals(todo.getPriority()) ? "中"
                     : Integer.valueOf(3).equals(todo.getPriority()) ? "低" : "";

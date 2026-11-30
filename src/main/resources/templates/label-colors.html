@@ -12,7 +12,7 @@
 </head>
 <body>
 <div th:replace="~{fragments/theme :: toggle}"></div>
-<main class="container" id="label-settings" th:attr="data-url=@{/api/label-colors}">
+<main class="container" id="label-settings" th:attr="data-url=@{/ui-api/label-colors}">
     <h1>ラベル色設定</h1>
     <p>アプリ全体に適用する設定です。色を選ぶと自動保存します。</p>
     <div class="label-color-row" th:each="entry : ${colors}">

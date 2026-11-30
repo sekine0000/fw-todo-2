@@ -23,6 +23,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class QuickAddTests {
     @Autowired WebApplicationContext context;
     @MockitoBean TodoService service;
+    @MockitoBean FavoriteMapper favorites;
     MockMvc mvc;
 
     @BeforeEach void setup() {
@@ -61,5 +62,18 @@ class QuickAddTests {
                 .andExpect(jsonPath("$.category").value("デザイン"))
                 .andExpect(jsonPath("$.priority").value(2))
                 .andExpect(jsonPath("$.completed").value(false));
+    }
+
+    @Test void publicScreenCanCreateWithoutLoginWithCsrf() throws Exception {
+        doAnswer(invocation -> {
+            Todo todo = invocation.getArgument(0);
+            todo.setId(42L);
+            when(service.findById(42L)).thenReturn(todo);
+            return null;
+        }).when(service).create(any(Todo.class));
+        mvc.perform(post("/ui-api/todo")
+                        .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.anonymous())
+                        .with(csrf().asHeader()).contentType("application/json").content("{\"title\":\" Task \"}"))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.title").value("Task"));
     }
 }

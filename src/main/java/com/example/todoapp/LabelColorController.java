@@ -17,17 +17,17 @@ public class LabelColorController {
         return "label-colors";
     }
     public record ColorRequest(String color) {}
-    @PutMapping("/api/label-colors/{key}") @ResponseBody
+    @PutMapping({"/api/label-colors/{key}", "/ui-api/label-colors/{key}"}) @ResponseBody
     public Map<String, String> save(@PathVariable String key, @RequestBody ColorRequest body) {
         service.save(key, body.color());
         return service.colors();
     }
-    @DeleteMapping("/api/label-colors/{key}") @ResponseBody
+    @DeleteMapping({"/api/label-colors/{key}", "/ui-api/label-colors/{key}"}) @ResponseBody
     public Map<String, String> reset(@PathVariable String key) {
         service.reset(key);
         return service.colors();
     }
-    @DeleteMapping("/api/label-colors") @ResponseBody
+    @DeleteMapping({"/api/label-colors", "/ui-api/label-colors"}) @ResponseBody
     public Map<String, String> resetAll() {
         service.resetAll();
         return service.colors();

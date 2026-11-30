@@ -23,7 +23,7 @@ public class ReminderController {
         return "notification-settings";
     }
 
-    @GetMapping("/api/todos/reminders")
+    @GetMapping({"/api/todos/reminders", "/ui-api/todos/reminders"})
     public ResponseEntity<List<ReminderMapper.Reminder>> reminders(
             @RequestParam(defaultValue = "1") int days) {
         if (days < 0 || days > 30) {

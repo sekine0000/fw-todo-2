@@ -32,9 +32,9 @@
         <div class="chart-frame"><canvas id="burndown-chart" role="img" aria-label="理想線と実績線による残タスク数の推移。日別データも参照できます。"></canvas></div>
         <noscript><p>グラフにはJavaScriptが必要です。日別データをご確認ください。</p></noscript>
         <details><summary>日別データ</summary>
-            <table class="todo-table"><thead><tr><th>日付</th><th>理想残数</th><th>実績残数</th></tr></thead><tbody>
+            <div class="table-scroll" role="region" aria-label="データ一覧（横スクロール可能）" tabindex="0"><table class="todo-table"><thead><tr><th>日付</th><th>理想残数</th><th>実績残数</th></tr></thead><tbody>
             <tr th:each="label, row : ${data.labels}"><td th:text="${label}"></td><td th:text="${#numbers.formatDecimal(data.ideal[row.index], 1, 2)}"></td><td th:text="${data.actual[row.index] == null ? '—' : data.actual[row.index]}"></td></tr>
-            </tbody></table>
+            </tbody></table></div>
         </details>
     </section>
 </main>

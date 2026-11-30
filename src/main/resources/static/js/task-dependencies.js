@@ -14,7 +14,12 @@
     let busy = false;
 
     async function request(url, options) {
-        const response = await fetch(url, options);
+        const headers = new Headers(options?.headers);
+        if (options?.method && options.method !== 'GET') {
+            headers.set(document.querySelector('meta[name="_csrf_header"]').content,
+                document.querySelector('meta[name="_csrf"]').content);
+        }
+        const response = await fetch(url, { ...options, headers });
         if (!response.ok) {
             const messages = {409: '循環依存になるため追加できません。', 404: 'タスクが見つかりません。再読み込みしてください。',
                 400: 'タスクの指定が不正です。'};

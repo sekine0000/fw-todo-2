@@ -141,7 +141,7 @@ class DashboardTests {
         assertThat(html).contains("id=\"completion-heatmap\"", "completion-heatmap.js", "年間完了数: 0件", "Less", "More");
         assertThat(html).contains("ダッシュボード", "タスクがありません", "const completed = 0;",
                 "const categories = [];", "chart.js@4.4.8", "id=\"category-chart\"",
-                "id=\"priority-chart\"", "task-distributions.js", "\\/api\\/dashboard\\/categories", "\\/api\\/dashboard\\/priorities");
+                "id=\"priority-chart\"", "task-distributions.js", "\\/ui-api\\/dashboard\\/categories", "\\/ui-api\\/dashboard\\/priorities");
         jdbc.update("INSERT INTO todos (id, category) VALUES (1, ?)", "</script><script>alert(1)</script>");
         String populated = mvc.perform(get("/dashboard")).andExpect(status().isOk()).andReturn()
                 .getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);

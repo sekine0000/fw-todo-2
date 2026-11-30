@@ -31,7 +31,7 @@
         <p class="flash" role="status" th:if="${message}" th:text="${message}"></p>
         <a class="link" th:if="${trash}" th:href="@{/todos}">一覧に戻る</a>
         <form id="quick-add-form" class="quick-add-bar" th:unless="${trash}"
-              th:action="@{/api/todo}" method="post" novalidate>
+              th:action="@{/ui-api/todo}" method="post" novalidate>
             <label for="quick-title">タスクを追加</label>
             <div class="quick-add-controls">
                 <input id="quick-title" class="form-input" name="title" type="text"
@@ -94,7 +94,7 @@
         </section>
             </details>
             <details class="support-panel"><summary>保存済み検索</summary>
-        <section id="saved-searches" th:attr="data-url=@{/api/saved-searches},data-todos-url=@{/todos}" aria-labelledby="saved-searches-heading">
+        <section id="saved-searches" th:attr="data-url=@{/ui-api/saved-searches},data-todos-url=@{/todos}" aria-labelledby="saved-searches-heading">
             <h2 id="saved-searches-heading">保存済み検索（使用頻度順）</h2>
             <form id="save-search-form">
                 <label for="saved-search-name">検索名</label>
@@ -132,7 +132,7 @@
             <ul>
                 <li><a th:href="@{/export/excel(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">Excel（.xlsx）</a></li>
                 <li><a th:href="@{/export/pdf(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">PDF（.pdf）</a></li>
-                <li><a th:href="@{/api/todos.csv(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">CSV（.csv）</a></li>
+                <li><a th:href="@{/ui-api/todos.csv(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">CSV（.csv）</a></li>
             </ul>
         </details>
 
@@ -182,7 +182,7 @@
                     <th>操作</th>
                 </tr>
             </thead>
-            <tbody id="todo-rows" th:attr="data-reorder-enabled=${!trash and order == 'manual'},data-reorder-url=@{/api/todo/reorder}">
+            <tbody id="todo-rows" th:attr="data-reorder-enabled=${!trash and order == 'manual'},data-reorder-url=@{/ui-api/todo/reorder}">
                 <tr th:each="todo : ${todos}" th:attr="data-id=${todo.id},draggable=${!trash and order == 'manual'},data-due-date=${todo.dueDate},data-completed=${todo.completed}">
                     <td th:unless="${trash}">
                         <input class="todo-select" type="checkbox" name="ids" th:value="${todo.id}"
@@ -190,7 +190,7 @@
                     </td>
                     <td>
     <button th:unless="${trash}" class="favorite-toggle" type="button"
-            th:attr="data-url=@{/api/todos/{id}/favorite(id=${todo.id})},aria-pressed=${favoriteIds.contains(todo.id)},aria-label=${todo.title + 'のお気に入り切り替え'}">
+            th:attr="data-url=@{/ui-api/todos/{id}/favorite(id=${todo.id})},aria-pressed=${favoriteIds.contains(todo.id)},aria-label=${todo.title + 'のお気に入り切り替え'}">
         <span class="material-icons" aria-hidden="true" th:text="${favoriteIds.contains(todo.id) ? 'star' : 'star_border'}">star_border</span>
     </button><a th:unless="${trash}" th:href="@{/todos/{id}(id=${todo.id})}" th:text="${todo.title}"></a><span th:if="${trash}" th:text="${todo.title}"></span></td>
                     <td th:text="${todo.category}"></td>

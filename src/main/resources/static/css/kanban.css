@@ -17,3 +17,11 @@
 .kanban-column.drop-target { border-color: var(--accent); }
 .kanban-card.dragging { opacity: .5; }
 #kanban-message { min-height: 1.5em; }
+.kanban-scroll, .kanban-column, .kanban-card { min-width: 0; }
+@media (max-width: 640px) {
+    .kanban-board { grid-template-columns: minmax(0, 1fr); }
+    .kanban-column { padding: 12px; }
+    .kanban-column h2 { margin-top: 0; }
+    .kanban-cards { min-height: 44px; }
+    .kanban-card select { display: block; width: 100%; min-height: 44px; margin-top: 4px; }
+}

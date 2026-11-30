@@ -2,6 +2,8 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="_csrf" th:content="${_csrf?.token}">
+    <meta name="_csrf_header" th:content="${_csrf?.headerName}">
     <th:block th:replace="~{fragments/theme :: head}"></th:block>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>やること詳細</title>
@@ -52,7 +54,7 @@
     </form>
     <a class="link" th:href="@{/todos}">一覧に戻る</a>
     <section id="task-dependencies" th:data-task-id="${todo.id}"
-             th:data-api-url="@{/api/todos/{id}/dependencies(id=${todo.id})}">
+             th:data-api-url="@{/ui-api/todos/{id}/dependencies(id=${todo.id})}">
         <h2>タスクの依存関係</h2>
         <p id="dependency-status" role="status" aria-live="polite"></p>
         <form id="dependency-form">

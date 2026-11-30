@@ -26,18 +26,27 @@
         });
     };
 
-    let initialMode = 'table';
+    const compact = window.matchMedia('(max-width: 640px)');
+    let hasPreference = false;
+    let initialMode = compact.matches ? 'list' : 'table';
     try {
         const saved = localStorage.getItem(storageKey);
-        if (modes.includes(saved)) initialMode = saved;
+        if (modes.includes(saved)) {
+            initialMode = saved;
+            hasPreference = true;
+        }
     } catch {
         // View switching still works when browser storage is unavailable.
     }
     labelCells();
     applyMode(initialMode);
     controls.hidden = false;
+    compact.addEventListener('change', () => {
+        if (!hasPreference) applyMode(compact.matches ? 'list' : 'table');
+    });
     buttons.forEach(button => button.addEventListener('click', () => {
         const mode = button.dataset.todoView;
+        hasPreference = true;
         applyMode(mode);
         try {
             localStorage.setItem(storageKey, mode);

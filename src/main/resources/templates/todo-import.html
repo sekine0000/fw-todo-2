@@ -25,10 +25,10 @@
     <p class="error" role="alert" th:if="${uploadError}" th:text="${uploadError}"></p>
     <section th:if="${result}" aria-label="取込結果">
         <p role="status" th:text="${result.importedCount + '件を登録しました。エラー：' + #lists.size(result.errors) + '件'}"></p>
-        <table class="todo-table" th:unless="${#lists.isEmpty(result.errors)}">
+        <div class="table-scroll" role="region" aria-label="データ一覧（横スクロール可能）" tabindex="0"><table class="todo-table" th:unless="${#lists.isEmpty(result.errors)}">
             <thead><tr><th>行番号</th><th>エラー内容</th></tr></thead>
             <tbody><tr th:each="error : ${result.errors}"><td th:text="${error.line}"></td><td th:text="${error.message}"></td></tr></tbody>
-        </table>
+        </table></div>
     </section>
     <a class="btn sub" th:href="@{/todos}">一覧へ</a>
 </main>

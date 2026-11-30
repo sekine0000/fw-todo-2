@@ -288,3 +288,41 @@ a:focus-visible {
 .theme-toggle[hidden] { display: none; }
 .theme-toggle:hover { background: var(--surface-hover); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Let content shrink inside flex/grid layouts without widening the page. */
+body { overflow-wrap: anywhere; }
+main, section, article, form, fieldset, .container { min-width: 0; }
+img, video { max-width: 100%; height: auto; }
+input, select, textarea { max-width: 100%; min-width: 0; font: inherit; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select { min-height: 44px; }
+textarea { resize: vertical; }
+button, .btn, .theme-toggle { min-height: 44px; }
+input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; vertical-align: middle; }
+.confirm-actions, .theme-toolbar { flex-wrap: wrap; gap: 12px; }
+.theme-toolbar > a { display: inline-flex; align-items: center; min-height: 44px; }
+.container > nav:not(.pagination):not(.workspace-nav), .kanban-container > nav {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+}
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 16px 0; }
+.table-scroll > table { width: 100%; min-width: 480px; border-collapse: collapse; }
+.table-scroll th, .table-scroll td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); }
+.table-scroll:focus-visible, .kanban-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.scroll-hint { display: none; color: var(--text-muted); font-size: 13px; }
+.share-url { display: block; width: 100%; padding: 8px; margin: 8px 0; }
+
+@media (max-width: 640px) {
+    .container, .audit-page { padding: 20px 12px; }
+    .page-title, h1 { font-size: 24px; }
+    .theme-toolbar { padding-inline: 12px; align-items: center; }
+    .search-bar { align-items: stretch; }
+    .search-bar > div { flex: 1 1 100%; min-width: 0; }
+    .search-bar .form-input { width: 100%; }
+    .confirm-actions { flex-direction: column; align-items: stretch; }
+    .confirm-actions .btn { width: 100%; text-align: center; }
+    .confirm-actions form { width: 100%; }
+    .calendar-nav, .calendar-nav-group { flex-wrap: wrap; gap: 8px; }
+    .scroll-hint { display: block; }
+    .audit-page form { align-items: stretch; }
+    .audit-page form label { flex: 1 1 100%; }
+    .audit-page form label > input, .audit-page form label > select { display: block; width: 100%; }
+}

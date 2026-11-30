@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二要素認証の設定 | ToDo</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
-<body><main class="container">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><th:block th:replace="~{fragments/theme :: head}"></th:block><title>二要素認証の設定 | ToDo</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/theme :: toggle}"></div><main class="container">
 <h1>二要素認証の設定</h1>
 <p th:if="${message}" th:text="${message}" role="status"></p><p th:if="${error}" th:text="${error}" role="alert"></p>
 <p>現在の状態: <strong th:text="${enabled ? '有効' : '無効'}"></strong></p>

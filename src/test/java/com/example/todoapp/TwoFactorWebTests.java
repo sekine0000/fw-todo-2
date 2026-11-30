@@ -72,6 +72,17 @@ class TwoFactorWebTests {
                 .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"_csrf\"")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("one-time-code")));
     }
+
+    @Test void pendingLoginCanLoadThemeAssetsButCannotUseScreenApi() throws Exception {
+        var session = pending(Instant.now().getEpochSecond() + 300);
+        for (String path : new String[]{"/css/style.css", "/css/label-colors.css", "/js/theme.js"}) {
+            mvc.perform(get(path).session(session)).andExpect(status().isOk());
+        }
+        mvc.perform(get("/ui-api/saved-searches").session(session)).andExpect(redirectedUrl("/2fa"));
+        mvc.perform(get("/2fa").session(session)).andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("/js/theme.js")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("data-theme-toggle")));
+    }
     @Test void invalidCodeAndCsrfCannotFinishLogin() throws Exception {
         var session = pending(Instant.now().getEpochSecond() + 300);
         mvc.perform(post("/2fa").session(session).param("code", "123456")).andExpect(status().isForbidden());

@@ -2,7 +2,9 @@
 
 `/api/**` は `X-API-Key` ヘッダー、またはログインセッションで認証します。
 キー未指定（セッションなし）・不正・失効済みの場合は JSON と HTTP 401 を返します。
-画面内の API 呼び出しもログインが必要です。`/api/**` 以外の公開ルート・MCP は対象外です。
+公開画面は専用の `/ui-api/**` を使います。`/api/**` の認証要件は維持し、公開ルート・MCP は対象外です。
+`/ui-api/**` は画面で使う操作だけを提供し、POST・PUT・PATCH・DELETE には CSRF トークンが必要です。
+外部連携には従来どおり `/api/**` と API キーを使ってください。
 公開タスク画面の進捗取得・リアルタイム接続は、それぞれ `/todos/progress`・`/todos/events` を使います。
 既存の `/api/todos/progress`・`/api/todos/events` は引き続き認証が必要です。
 公開カレンダーは読み取り専用の `/calendar/todos`・`/calendar/holidays`・`/calendar/weather` を使います。

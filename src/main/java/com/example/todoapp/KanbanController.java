@@ -16,7 +16,7 @@ public class KanbanController {
         return "kanban";
     }
     public record StatusRequest(String status) {}
-    @PatchMapping("/api/todos/{id}/status")
+    @PatchMapping({"/api/todos/{id}/status", "/ui-api/todos/{id}/status"})
     @ResponseBody
     public ResponseEntity<Void> move(@PathVariable("id") Long id, @RequestBody StatusRequest request) {
         service.move(id, request.status());

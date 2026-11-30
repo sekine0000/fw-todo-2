@@ -82,7 +82,7 @@ class TaskDependencyTests {
         views.setTemplateEngine(engine);
         var mvc = MockMvcBuilders.standaloneSetup(new SubtaskController(todos)).setViewResolvers(views).build();
         mvc.perform(get("/app/todos/2").contextPath("/app")).andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("data-api-url=\"/app/api/todos/2/dependencies\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("data-api-url=\"/app/ui-api/todos/2/dependencies\"")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("id=\"prerequisite-select\"")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("/app/js/task-dependencies.js")));
     }

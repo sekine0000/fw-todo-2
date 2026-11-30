@@ -8,7 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/todos/{id}/dependencies")
+@RequestMapping({"/api/todos/{id}/dependencies", "/ui-api/todos/{id}/dependencies"})
 public class TaskDependencyController {
     private final TaskDependencyService service;
     public TaskDependencyController(TaskDependencyService service) { this.service = service; }

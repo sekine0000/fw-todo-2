@@ -63,7 +63,7 @@
             checkbox.setAttribute('form', 'bulk-delete-form');
             checkbox.setAttribute('aria-label', `${data.title}を選択`);
             cell('').append(checkbox);
-            const base = form.action.replace(/\/api\/todo$/, '/todos/');
+            const base = form.action.replace(/\/(?:ui-api|api)\/todo$/, '/todos/');
             const link = (target, text, container) => {
                 const a = document.createElement('a');
                 a.href = base + data.id + target;

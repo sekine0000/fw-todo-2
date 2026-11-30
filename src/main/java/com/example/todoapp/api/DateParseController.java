@@ -14,7 +14,7 @@ public class DateParseController {
         this.parser = parser;
     }
 
-    @GetMapping("/api/date/parse")
+    @GetMapping({"/api/date/parse", "/ui-api/date/parse"})
     public ResponseEntity<Result> parse(@RequestParam(name = "input", required = false) String input) {
         try {
             return ResponseEntity.ok(new Result(parser.parse(input).toString(), null));

@@ -35,13 +35,13 @@
         <div class="heatmap-legend" aria-label="完了数の色分け: 0件、1〜2件、3〜5件、6〜9件、10件以上">
             <span>Less</span><i class="heatmap-level-0" title="0件"></i><i class="heatmap-level-1" title="1〜2件"></i><i class="heatmap-level-2" title="3〜5件"></i><i class="heatmap-level-3" title="6〜9件"></i><i class="heatmap-level-4" title="10件以上"></i><span>More</span>
         </div>
-        <details><summary>日別集計データ</summary><table class="todo-table"><thead><tr><th>日付</th><th>完了件数</th></tr></thead><tbody><tr th:each="day : ${heatmap.daily}"><td th:text="${day.key}"></td><td th:text="${day.value}"></td></tr></tbody></table></details>
+        <details><summary>日別集計データ</summary><div class="table-scroll" role="region" aria-label="データ一覧（横スクロール可能）" tabindex="0"><table class="todo-table"><thead><tr><th>日付</th><th>完了件数</th></tr></thead><tbody><tr th:each="day : ${heatmap.daily}"><td th:text="${day.key}"></td><td th:text="${day.value}"></td></tr></tbody></table></div></details>
     </section>
     <div class="dashboard-charts">
         <section class="dashboard-card">
             <h2>直近7日間の完了数</h2>
             <div class="chart-frame"><canvas id="daily-chart" role="img" aria-label="直近7日間の日別タスク完了数。集計データを参照してください。"></canvas></div>
-            <details><summary>集計データ</summary><table class="todo-table"><thead><tr><th>完了日</th><th>完了数</th></tr></thead><tbody><tr th:each="label, row : ${dailyLabels}"><td th:text="${label}"></td><td th:text="${dailyCounts[row.index]}"></td></tr></tbody></table></details>
+            <details><summary>集計データ</summary><div class="table-scroll" role="region" aria-label="データ一覧（横スクロール可能）" tabindex="0"><table class="todo-table"><thead><tr><th>完了日</th><th>完了数</th></tr></thead><tbody><tr th:each="label, row : ${dailyLabels}"><td th:text="${label}"></td><td th:text="${dailyCounts[row.index]}"></td></tr></tbody></table></div></details>
         </section>
         <section class="dashboard-card">
             <h2>ステータス別の割合</h2>
@@ -51,7 +51,7 @@
         <section class="dashboard-card">
             <h2>カテゴリ別のタスク数</h2>
             <div class="chart-frame" id="category-frame"><canvas id="category-chart" role="img" aria-label="カテゴリ別のタスク数。集計データを参照してください。"></canvas></div>
-            <details><summary>集計データ</summary><p th:if="${categories.isEmpty()}">集計対象のタスクがありません。</p><table class="todo-table" th:unless="${categories.isEmpty()}"><thead><tr><th>カテゴリ</th><th>タスク数</th></tr></thead><tbody><tr th:each="category : ${categories}"><td th:text="${category.category}"></td><td th:text="${category.taskCount}"></td></tr></tbody></table></details>
+            <details><summary>集計データ</summary><p th:if="${categories.isEmpty()}">集計対象のタスクがありません。</p><div class="table-scroll" role="region" aria-label="データ一覧（横スクロール可能）" tabindex="0"><table class="todo-table" th:unless="${categories.isEmpty()}"><thead><tr><th>カテゴリ</th><th>タスク数</th></tr></thead><tbody><tr th:each="category : ${categories}"><td th:text="${category.category}"></td><td th:text="${category.taskCount}"></td></tr></tbody></table></div></details>
         </section>
         <section class="dashboard-card">
             <h2>優先度別のタスク数</h2>
@@ -100,8 +100,8 @@
 </script>
 <script th:inline="javascript">
     window.distributionUrls = {
-        categories: /*[[@{/api/dashboard/categories}]]*/ '/api/dashboard/categories',
-        priorities: /*[[@{/api/dashboard/priorities}]]*/ '/api/dashboard/priorities'
+        categories: /*[[@{/ui-api/dashboard/categories}]]*/ '/ui-api/dashboard/categories',
+        priorities: /*[[@{/ui-api/dashboard/priorities}]]*/ '/ui-api/dashboard/priorities'
     };
 </script>
 <script th:src="@{/js/task-distributions.js}"></script>

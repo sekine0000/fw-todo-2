@@ -20,9 +20,9 @@
 </section>
 <h2>カテゴリ別内訳</h2>
 <p th:if="${#lists.isEmpty(report.categories)}">対象期間のデータはありません。</p>
-<table class="todo-table"><thead><tr><th>カテゴリ</th><th>作成数</th><th>完了数</th><th>完了率</th></tr></thead>
+<div class="table-scroll" role="region" aria-label="データ一覧（横スクロール可能）" tabindex="0"><table class="todo-table"><thead><tr><th>カテゴリ</th><th>作成数</th><th>完了数</th><th>完了率</th></tr></thead>
 <tbody><tr th:each="row : ${report.categories}"><td th:text="${row.category}"></td>
 <td th:text="${row.createdCount}"></td><td th:text="${row.completedCount}"></td>
-<td th:text="${row.completionRate + '%'}"></td></tr></tbody></table>
+<td th:text="${row.completionRate + '%'}"></td></tr></tbody></table></div>
 <p th:text="${'生成日時（日本時間）: ' + #temporals.format(report.generatedAt, 'yyyy-MM-dd HH:mm')}"></p>
 </main></body></html>
