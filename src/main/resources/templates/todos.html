@@ -38,7 +38,9 @@
                 <input id="quick-title" class="form-input" name="title" type="text"
                        placeholder="タイトルを入力してEnter" aria-describedby="quick-add-error" autocomplete="off">
                 <button class="btn" type="submit">追加</button>
+                <button class="btn sub" type="button" data-voice-button aria-controls="quick-title" data-voice-status="voice-status" aria-pressed="false" hidden>🎤 音声入力</button>
             </div>
+            <p id="voice-status" role="status" aria-live="polite"></p>
             <p id="quick-add-error" class="quick-add-error" role="alert" hidden></p>
             <span id="quick-add-status" role="status" aria-live="polite"></span>
         </form>
@@ -287,5 +289,6 @@
             }
         }
     </script>
+    <script th:src="@{/js/todo-voice.js}" defer></script>
 </body>
 </html>

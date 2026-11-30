@@ -19,6 +19,8 @@
             <div class="form-row">
                 <label class="form-label" for="title">やること</label>
                 <input class="form-input" type="text" id="title" th:field="*{title}">
+                <button class="btn sub" type="button" data-voice-button aria-controls="title" data-voice-status="voice-status" aria-pressed="false" hidden>🎤 音声入力</button>
+                <p id="voice-status" role="status" aria-live="polite"></p>
                 <p class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
             </div>
 
@@ -96,5 +98,6 @@
     <script th:src="@{/js/todo-memo.js}" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js" defer></script>
     <script th:src="@{/js/todo-rich-text.js}" defer></script>
+    <script th:src="@{/js/todo-voice.js}" defer></script>
 </body>
 </html>
