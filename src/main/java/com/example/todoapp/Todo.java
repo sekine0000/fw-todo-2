@@ -54,6 +54,7 @@ public class Todo {
 
     /** {@code true} で完了。 */
     private Boolean completed;
+    private Boolean inProgress = false;
     private Boolean archived = false;
     private LocalDateTime archivedAt;
     /** ピン留め状態。初期値は {@code false}。 */

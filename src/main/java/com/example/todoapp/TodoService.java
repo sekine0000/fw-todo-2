@@ -448,7 +448,7 @@ public class TodoService {
     public void deleteSubtask(Long parentId, Long id) {
         lockParent(parentId);
         Todo removed = requireSubtask(parentId, id);
-        todoMapper.removeSubtask(parentId, id);
+        todoMapper.deleteById(id);
         webhook("task.deleted", removed);
         historyMapper.insert(id, "DELETE");
         refreshParent(parentId);

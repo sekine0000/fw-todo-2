@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}">
+  <meta name="_csrf_header" th:content="${_csrf?.headerName}">
+  <title>操作履歴</title>
+  <th:block th:replace="~{fragments/theme :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <style>
+    .timeline {list-style:none; padding-left:1.5rem; border-left:3px solid #888}
+    .timeline li {position:relative; margin:1.5rem 0; padding:1rem; border:1px solid #888; border-radius:.5rem}
+    .timeline li::before {content:''; position:absolute; left:-2rem; top:1.5rem; width:.75rem; height:.75rem; border-radius:50%; background:#5473b8}
+    .timeline pre {white-space:pre-wrap; overflow-wrap:anywhere; max-height:20rem; overflow:auto}
+  </style>
+</head>
+<body>
+<div th:replace="~{fragments/theme :: toggle}"></div>
+<main class="container">
+  <a th:href="@{/todos}">タスク一覧へ</a>
+  <h1>操作履歴</h1>
+  <p>更新・削除などの操作を新しい順に表示します。Undoは操作後5分以内に一度だけ実行できます。その後に変更されたタスクは元に戻せません。</p>
+  <p id="undo-status" role="status" aria-live="polite"></p>
+  <p th:if="${#lists.isEmpty(histories)}">操作履歴はありません。</p>
+  <ol class="timeline">
+    <li th:each="history : ${histories}">
+      <time th:text="${#temporals.format(history.createdAt, 'yyyy/MM/dd HH:mm:ss')}"></time>
+      <strong th:text="${history.operationType}"></strong>
+      <span th:text="${' #' + history.id}"></span>
+      <details><summary>変更内容</summary>
+        <h3>変更前</h3><pre th:text="${history.beforeData}"></pre>
+        <h3>変更後</h3><pre th:text="${history.afterData}"></pre>
+      </details>
+      <button class="btn" th:if="${history.undoable}" th:attr="data-undo-url=@{/api/undo/{id}(id=${history.id})}" type="button">Undo（元に戻す）</button>
+      <span th:unless="${history.undoable}" th:text="${history.undone ? '元に戻しました' : '有効期限切れ'}"></span>
+    </li>
+  </ol>
+  <nav aria-label="履歴ページ">
+    <a th:if="${page > 0}" th:href="@{/operation-history(page=${page - 1})}">新しい履歴</a>
+    <a th:if="${#lists.size(histories) == 100}" th:href="@{/operation-history(page=${page + 1})}">古い履歴</a>
+  </nav>
+</main>
+<script th:src="@{/js/operation-history.js}" defer></script>
+</body>
+</html>

@@ -32,6 +32,9 @@ public class AuditSecurityConfiguration {
                         new org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint("/login")))
                 .csrf(csrf -> csrf.requireCsrfProtectionMatcher(request ->
                         ("POST".equals(request.getMethod())
+                                && request.getRequestURI().substring(request.getContextPath().length()).startsWith("/api/undo/"))
+                        ||
+                        ("POST".equals(request.getMethod())
                                 && request.getRequestURI().substring(request.getContextPath().length())
                                         .matches("/api/todos/[^/]+/favorite"))
                         || ("POST".equals(request.getMethod())
