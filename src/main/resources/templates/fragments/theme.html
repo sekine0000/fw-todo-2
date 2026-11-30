@@ -13,6 +13,7 @@
     </script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <script defer th:src="@{/js/theme.js}"></script>
+    <script defer th:src="@{/js/todo-notifications.js}" th:attr="data-reminders-url=@{/api/todos/reminders},data-todos-url=@{/todos/}"></script>
 </th:block>
 </head>
 <body>
