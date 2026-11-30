@@ -148,6 +148,7 @@
             <input type="hidden" name="order" th:value="${order}">
             <input type="hidden" name="showCompleted" th:value="${showCompleted}">
             <input type="hidden" name="page" th:value="${currentPage}">
+            <input type="hidden" name="favoriteOnly" th:value="${favoriteOnly}">
             <p>全選択は表示中のページが対象です。</p>
             <p id="selection-count" role="status" aria-live="polite">0件選択中</p>
             <button class="btn bulk-status-button" type="submit" th:formaction="@{/todos/bulk-status}"
@@ -214,6 +215,7 @@
                             <input type="hidden" name="order" th:value="${order}">
                             <input type="hidden" name="showCompleted" th:value="${showCompleted}">
                             <input type="hidden" name="page" th:value="${currentPage}">
+                            <input type="hidden" name="favoriteOnly" th:value="${favoriteOnly}">
                             <button class="btn" type="submit" th:attr="aria-pressed=${todo.pinned}"
                                     th:text="${todo.pinned ? '印を外す' : '印を付ける'}">印を付ける</button>
                         </form>

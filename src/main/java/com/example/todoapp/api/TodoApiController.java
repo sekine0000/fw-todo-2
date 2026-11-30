@@ -210,6 +210,7 @@ public class TodoApiController {
         }
         Todo todo = request.toTodo();
         todo.setId(id);
+        if (todo.getCompleted() == null) todo.setCompleted(existing.getCompleted());
         todoService.update(todo);
         return ResponseEntity.ok(TodoDto.from(todoService.findById(id)));
     }

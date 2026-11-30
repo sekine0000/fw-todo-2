@@ -35,7 +35,7 @@ class TaskShareWebTests {
                 .andExpect(content().string(containsString("<strong>hello</strong>")))
                 .andExpect(content().string(not(containsString("<form"))))
                 .andExpect(content().string(not(containsString("<script>alert(1)</script>"))));
-        mvc.perform(post("/share/token")).andExpect(status().isMethodNotAllowed());
+        mvc.perform(post("/share/token").with(csrf())).andExpect(status().isMethodNotAllowed());
     }
 
     @Test void anonymousCanManageSharesWithCsrf() throws Exception {

@@ -49,6 +49,8 @@ public class Todo {
 
     /** 必須の優先度。{@code 1} は高、{@code 2} は中、{@code 3} は低。 */
     @NotNull(message = "優先度を選んでください")
+    @jakarta.validation.constraints.Min(value = 1, message = "優先度は1〜3を選んでください")
+    @jakarta.validation.constraints.Max(value = 3, message = "優先度は1〜3を選んでください")
     private Integer priority;
 
     /** 任意の期限日。 */

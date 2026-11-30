@@ -12,6 +12,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.mockito.Mockito.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -34,7 +35,7 @@ class MarkdownMemoWebTests {
     @ParameterizedTest
     @ValueSource(strings = {"/todos/confirm", "/todos/1/confirm"})
     void richDescriptionConfirmationSanitizesMarkup(String path) throws Exception {
-        mvc.perform(post(path).param("title", "Task").param("category", "デザイン")
+        mvc.perform(post(path).with(csrf()).param("title", "Task").param("category", "デザイン")
                         .param("priority", "2").param("detail", "<h2>説明</h2><script>attack()</script>"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("<h2>説明</h2>")))
@@ -45,7 +46,7 @@ class MarkdownMemoWebTests {
     @ParameterizedTest
     @ValueSource(strings = {"/todos/confirm", "/todos/1/confirm"})
     void confirmsSanitizedHtmlAndPreservesEscapedSource(String path) throws Exception {
-        mvc.perform(post(path).param("title", "Task").param("category", "デザイン")
+        mvc.perform(post(path).with(csrf()).param("title", "Task").param("category", "デザイン")
                         .param("priority", "2").param("memo", "**hello**\n<script>alert(1)</script>"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("<strong>hello</strong>")))
@@ -58,7 +59,7 @@ class MarkdownMemoWebTests {
     @ParameterizedTest
     @ValueSource(strings = {"/todos/confirm", "/todos/1/confirm", "/todos", "/todos/1"})
     void rejectsOversizedMemoEvenWhenConfirmationIsBypassed(String path) throws Exception {
-        mvc.perform(post(path).param("title", "Task").param("category", "デザイン")
+        mvc.perform(post(path).with(csrf()).param("title", "Task").param("category", "デザイン")
                         .param("priority", "2").param("memo", "x".repeat(16001)))
                 .andExpect(status().isOk())
                 .andExpect(model().attributeHasFieldErrors("todo", "memo"));
@@ -66,7 +67,7 @@ class MarkdownMemoWebTests {
     }
 
     @Test void savesMarkdownSourceWithoutRenderingIt() throws Exception {
-        mvc.perform(post("/todos").param("title", "Task").param("category", "デザイン")
+        mvc.perform(post("/todos").with(csrf()).param("title", "Task").param("category", "デザイン")
                         .param("priority", "2").param("memo", "**保存**\n- 項目"))
                 .andExpect(status().is3xxRedirection());
         verify(service).create(argThat(todo -> "**保存**\n- 項目".equals(todo.getMemo())));

@@ -36,32 +36,11 @@ public class AuditSecurityConfiguration {
                         .anyRequest().permitAll())
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(
                         new org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint("/login")))
-                .csrf(csrf -> csrf.ignoringRequestMatchers(request -> Boolean.TRUE.equals(request.getAttribute(ApiKeyFilter.AUTHENTICATED)))
-                        .requireCsrfProtectionMatcher(request ->
-                        (request.getRequestURI().substring(request.getContextPath().length()).startsWith("/ui-api/")
-                                && !java.util.Set.of("GET", "HEAD", "OPTIONS", "TRACE").contains(request.getMethod())) ||
-                        ("POST".equals(request.getMethod())
-                                && request.getRequestURI().substring(request.getContextPath().length())
-                                        .matches("/todos/[^/]+/completion")) ||
-                        ("POST".equals(request.getMethod())
-                                && request.getRequestURI().substring(request.getContextPath().length())
-                                        .matches("/api/saved-searches(?:/.*)?")) ||
-                        (("PUT".equals(request.getMethod()) || "DELETE".equals(request.getMethod()))
-                          && request.getRequestURI().substring(request.getContextPath().length()).matches("/api/label-colors(?:/.*)?")) ||
-                        ("POST".equals(request.getMethod())
-                                && request.getRequestURI().substring(request.getContextPath().length()).startsWith("/api/undo/"))
-                        ||
-                        ("POST".equals(request.getMethod())
-                                && request.getRequestURI().substring(request.getContextPath().length())
-                                        .matches("/api/todos/[^/]+/favorite"))
-                        || ("POST".equals(request.getMethod())
-                                && request.getRequestURI().substring(request.getContextPath().length())
-                                        .matches("/todos/[^/]+/shares(?:/.*)?"))
-                        || ("POST".equals(request.getMethod())
-                                && (request.getContextPath() + "/api/todo").equals(request.getRequestURI()))
-                        || ("PATCH".equals(request.getMethod())
-                                && request.getRequestURI().substring(request.getContextPath().length())
-                                        .matches("/api/todos/[^/]+/status"))))
+                .csrf(csrf -> csrf
+                        // MCP uses its own protocol rather than browser form submissions.
+                        .ignoringRequestMatchers("/mcp", "/mcp/**")
+                        .ignoringRequestMatchers(request -> Boolean.TRUE.equals(
+                                request.getAttribute(ApiKeyFilter.AUTHENTICATED))))
                 .build();
     }
 }

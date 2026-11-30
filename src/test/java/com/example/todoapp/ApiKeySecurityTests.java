@@ -122,7 +122,7 @@ class ApiKeySecurityTests {
         for (String path : List.of("/api/todos", "/api/holidays", "/api/weather")) {
             mvc.perform(get(path)).andExpect(status().isUnauthorized());
         }
-        mvc.perform(post("/calendar/todos")).andExpect(status().isMethodNotAllowed());
+        mvc.perform(post("/calendar/todos").with(csrf())).andExpect(status().isMethodNotAllowed());
         when(holidays.fetchHolidays()).thenReturn(new com.example.todoapp.api.HolidayClient.Result(java.util.Map.of(), true));
         mvc.perform(get("/calendar/holidays")).andExpect(status().isOk())
                 .andExpect(header().string("X-Holidays-Unavailable", "true"));
@@ -148,6 +148,12 @@ class ApiKeySecurityTests {
         when(favorites.toggle(1L)).thenReturn(true);
         mvc.perform(post("/api/todos/1/favorite").header("X-API-Key", "valid"))
                 .andExpect(status().isOk());
+        mvc.perform(put("/api/todo/reorder").header("X-API-Key", "valid")
+                .contentType("application/json").content("{\"ids\":[1]}"))
+                .andExpect(status().isNoContent());
+        mvc.perform(put("/api/todo/reorder").with(user("owner"))
+                .contentType("application/json").content("{\"ids\":[1]}"))
+                .andExpect(status().isForbidden());
         mvc.perform(post("/api/todos/1/favorite").with(user("owner")))
                 .andExpect(status().isForbidden());
         mvc.perform(post("/api/todos/1/favorite").with(user("owner")).with(csrf()))

@@ -158,6 +158,7 @@ public class HomeController {
             @RequestParam(defaultValue = "manual") String order,
             @RequestParam(defaultValue = "false") boolean showCompleted,
             @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "false") boolean favoriteOnly,
             RedirectAttributes redirectAttributes) {
         todoService.togglePinned(id);
         redirectAttributes.addAttribute("keyword", keyword);
@@ -165,6 +166,7 @@ public class HomeController {
         redirectAttributes.addAttribute("order", "manual".equals(order) ? "manual" : ("desc".equals(order) ? "desc" : "asc"));
         redirectAttributes.addAttribute("showCompleted", showCompleted);
         redirectAttributes.addAttribute("page", page);
+        if (favoriteOnly) redirectAttributes.addAttribute("favoriteOnly", true);
         return "redirect:/todos";
     }
 
@@ -334,6 +336,7 @@ public class HomeController {
             @RequestParam(defaultValue = "manual") String order,
             @RequestParam(defaultValue = "false") boolean showCompleted,
             @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "false") boolean favoriteOnly,
             RedirectAttributes redirectAttributes) {
         int updated = todoService.updateStatusByIds(ids, completed);
         redirectAttributes.addFlashAttribute("message", updated > 0
@@ -344,6 +347,7 @@ public class HomeController {
         redirectAttributes.addAttribute("order", "manual".equals(order) ? "manual" : ("desc".equals(order) ? "desc" : "asc"));
         redirectAttributes.addAttribute("showCompleted", showCompleted);
         redirectAttributes.addAttribute("page", page);
+        if (favoriteOnly) redirectAttributes.addAttribute("favoriteOnly", true);
         return "redirect:/todos";
     }
 
@@ -354,6 +358,7 @@ public class HomeController {
             @RequestParam(defaultValue = "manual") String order,
             @RequestParam(defaultValue = "false") boolean showCompleted,
             @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "false") boolean favoriteOnly,
             RedirectAttributes redirectAttributes) {
         int deleted = todoService.deleteByIds(ids);
         redirectAttributes.addFlashAttribute("message", deleted > 0
@@ -363,6 +368,7 @@ public class HomeController {
         redirectAttributes.addAttribute("order", "manual".equals(order) ? "manual" : ("desc".equals(order) ? "desc" : "asc"));
         redirectAttributes.addAttribute("showCompleted", showCompleted);
         redirectAttributes.addAttribute("page", page);
+        if (favoriteOnly) redirectAttributes.addAttribute("favoriteOnly", true);
         return "redirect:/todos";
     }
 
