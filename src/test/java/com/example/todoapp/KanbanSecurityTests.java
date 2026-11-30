@@ -13,6 +13,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 
 @WebMvcTest(KanbanController.class)
 @Import(AuditSecurityConfiguration.class)
+@org.springframework.security.test.context.support.WithMockUser
 class KanbanSecurityTests {
     @MockitoBean KanbanService service;
     @Autowired org.springframework.web.context.WebApplicationContext context;

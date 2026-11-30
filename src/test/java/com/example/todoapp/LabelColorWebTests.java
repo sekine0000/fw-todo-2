@@ -13,6 +13,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 
 @WebMvcTest(LabelColorController.class)
 @Import(AuditSecurityConfiguration.class)
+@org.springframework.security.test.context.support.WithMockUser
 class LabelColorWebTests {
     @MockitoBean LabelColorService service;
     @Autowired org.springframework.web.context.WebApplicationContext context;
@@ -20,7 +21,7 @@ class LabelColorWebTests {
         return org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppContextSetup(context)
                 .apply(org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity()).build();
     }
-    @Test void worksWithoutLoginRequiresCsrfAndIgnoresSuppliedIdentity() throws Exception {
+    @Test void sessionRequiresCsrfAndIgnoresSuppliedIdentity() throws Exception {
         var mvc = mvc();
 
         mvc.perform(put("/api/label-colors/priority-high")

@@ -12,6 +12,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 
 @WebMvcTest(SavedSearchController.class)
 @Import(AuditSecurityConfiguration.class)
+@org.springframework.security.test.context.support.WithMockUser
 class SavedSearchWebTests {
     @MockitoBean SavedSearchService service;
     @Autowired org.springframework.web.context.WebApplicationContext context;

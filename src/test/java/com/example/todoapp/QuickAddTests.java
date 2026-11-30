@@ -19,6 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(TodoApiController.class)
 @Import(AuditSecurityConfiguration.class)
+@org.springframework.security.test.context.support.WithMockUser
 class QuickAddTests {
     @Autowired WebApplicationContext context;
     @MockitoBean TodoService service;

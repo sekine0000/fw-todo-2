@@ -25,17 +25,19 @@ public class AuditSecurityConfiguration {
 
     @Bean
     @org.springframework.core.annotation.Order(2)
-    SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
-        // Existing public API/MCP clients have no CSRF tokens. Still load the login session
-        // so ToDo changes made by signed-in users carry their identity in the audit log.
-        return http.addFilterBefore(new TwoFactorLogin(), org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class)
+    SecurityFilterChain applicationSecurity(HttpSecurity http,
+            org.springframework.beans.factory.ObjectProvider<ApiKeyService> apiKeys) throws Exception {
+        // REST APIs accept API keys or a login session; MCP keeps its existing behavior.
+        return http.addFilterBefore(new ApiKeyFilter(apiKeys), org.springframework.security.web.csrf.CsrfFilter.class)
+                .addFilterBefore(new TwoFactorLogin(), org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth.requestMatchers("/share/**").permitAll()
                         .requestMatchers("/todos/*/shares", "/todos/*/shares/**").permitAll()
 
                         .anyRequest().permitAll())
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(
                         new org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint("/login")))
-                .csrf(csrf -> csrf.requireCsrfProtectionMatcher(request ->
+                .csrf(csrf -> csrf.ignoringRequestMatchers(request -> Boolean.TRUE.equals(request.getAttribute(ApiKeyFilter.AUTHENTICATED)))
+                        .requireCsrfProtectionMatcher(request ->
                         ("POST".equals(request.getMethod())
                                 && request.getRequestURI().substring(request.getContextPath().length())
                                         .matches("/api/saved-searches(?:/.*)?")) ||

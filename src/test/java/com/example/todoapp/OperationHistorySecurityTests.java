@@ -12,6 +12,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 
 @WebMvcTest(OperationHistoryController.class)
 @Import(AuditSecurityConfiguration.class)
+@org.springframework.security.test.context.support.WithMockUser
 class OperationHistorySecurityTests {
     @MockitoBean OperationHistoryService service;
     @Autowired org.springframework.web.context.WebApplicationContext context;

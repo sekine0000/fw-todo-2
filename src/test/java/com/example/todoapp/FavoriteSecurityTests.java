@@ -13,10 +13,11 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 
 @WebMvcTest(FavoriteController.class)
 @Import(AuditSecurityConfiguration.class)
+@org.springframework.security.test.context.support.WithMockUser
 class FavoriteSecurityTests {
     @MockitoBean FavoriteService service;
     @Autowired org.springframework.web.context.WebApplicationContext context;
-    @Test void worksWithoutLoginRequiresCsrfAndIgnoresSuppliedIdentity() throws Exception {
+    @Test void sessionRequiresCsrfAndIgnoresSuppliedIdentity() throws Exception {
         MockMvc mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppContextSetup(context)
                 .apply(org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity()).build();
         mvc.perform(post("/api/todos/1/favorite")).andExpect(status().isForbidden());
