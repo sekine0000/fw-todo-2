@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週次レポート | ToDo</title><link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/dashboard.css}"></head>
+<body><main class="container dashboard">
+<nav><a th:href="@{/todos}">タスク一覧</a> | <a th:href="@{/weekly-reports}">週次レポート一覧</a></nav>
+<h1>週次レポート</h1>
+
+<p th:text="${report.weekStart + ' 〜 ' + report.weekEnd}"></p>
+<p>月曜0時から翌月曜0時まで（日本時間）。親タスクを集計し、削除済みは除外、アーカイブ済みは含めます。</p>
+<p>完了数は期間内に完了した件数です。完了率は期間内に作成したタスクのうち、週末までに完了した割合です（作成0件は0%）。</p>
+<p>生成時点のタスク情報を保存しています。後からの変更は反映しません。</p>
+<section class="dashboard-stats" aria-label="週次サマリー">
+<article class="dashboard-card"><h2>作成数</h2><p class="stat-value" th:text="${report.createdCount}"></p></article>
+<article class="dashboard-card"><h2>完了数</h2><p class="stat-value" th:text="${report.completedCount}"></p></article>
+<article class="dashboard-card"><h2>完了率</h2><p class="stat-value" th:text="${report.completionRate + '%'}"></p></article>
+</section>
+<h2>カテゴリ別内訳</h2>
+<p th:if="${#lists.isEmpty(report.categories)}">対象期間のデータはありません。</p>
+<table class="todo-table"><thead><tr><th>カテゴリ</th><th>作成数</th><th>完了数</th><th>完了率</th></tr></thead>
+<tbody><tr th:each="row : ${report.categories}"><td th:text="${row.category}"></td>
+<td th:text="${row.createdCount}"></td><td th:text="${row.completedCount}"></td>
+<td th:text="${row.completionRate + '%'}"></td></tr></tbody></table>
+<p th:text="${'生成日時（日本時間）: ' + #temporals.format(report.generatedAt, 'yyyy-MM-dd HH:mm')}"></p>
+</main></body></html>

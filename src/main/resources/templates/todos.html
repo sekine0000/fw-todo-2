@@ -12,6 +12,7 @@
 </head>
 <body>
     <div class="container">
+        <p><a th:href="@{/weekly-reports}">週次レポート</a></p>
         <section id="todo-progress" class="todo-progress" th:unless="${trash}"
                  th:attr="data-url=@{/api/todos/progress}" aria-labelledby="progress-heading">
             <h2 id="progress-heading">タスクの進捗</h2>

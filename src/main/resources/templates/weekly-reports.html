@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週次レポート | ToDo</title><link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/dashboard.css}"></head>
+<body><main class="container dashboard">
+<nav><a th:href="@{/todos}">タスク一覧</a> | <a th:href="@{/weekly-reports}">週次レポート一覧</a></nav>
+<h1>週次レポート</h1>
+
+<p>毎週月曜9時（日本時間）に前週分を自動生成します。手動生成は指定日を含む終了済みの週が対象です。生成済みの週は保存済みレポートを表示します。</p>
+<p th:if="${error}" th:text="${error}" role="alert"></p>
+<form th:action="@{/weekly-reports}" method="post">
+<label for="weekStart">対象週の日付</label>
+<input id="weekStart" type="date" name="weekStart" th:value="${previousWeekStart}" required>
+<button type="submit">レポートを手動生成</button>
+</form>
+<p th:if="${#lists.isEmpty(reports)}">レポートはまだありません。</p>
+<table class="todo-table" th:unless="${#lists.isEmpty(reports)}">
+<thead><tr><th>対象週（月〜日）</th><th>作成数</th><th>完了数</th><th>完了率</th><th>生成日時（日本時間）</th></tr></thead>
+<tbody><tr th:each="r : ${reports}">
+<td><a th:href="@{/weekly-reports/{id}(id=${r.id})}" th:text="${r.weekStart + ' 〜 ' + r.weekEnd}"></a></td>
+<td th:text="${r.createdCount}"></td><td th:text="${r.completedCount}"></td>
+<td th:text="${r.completionRate + '%'}"></td><td th:text="${#temporals.format(r.generatedAt, 'yyyy-MM-dd HH:mm')}"></td>
+</tr></tbody></table></main></body></html>
