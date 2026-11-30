@@ -26,6 +26,7 @@ import jakarta.validation.Valid;
 public class HomeController {
 
     private final TodoService todoService;
+    private final MarkdownMemo markdownMemo;
     @org.springframework.beans.factory.annotation.Autowired
     private FavoriteMapper favorites;
 
@@ -40,7 +41,13 @@ public class HomeController {
      * @param todoService ToDo業務サービス
      */
     public HomeController(TodoService todoService) {
+        this(todoService, new MarkdownMemo());
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public HomeController(TodoService todoService, MarkdownMemo markdownMemo) {
         this.todoService = todoService;
+        this.markdownMemo = markdownMemo;
     }
 
     /** タスクを複製して、一覧画面へ移動する。 */
@@ -169,11 +176,12 @@ public class HomeController {
      * @return 表示するテンプレート名またはリダイレクト先
      */
     @PostMapping("/todos/confirm")
-    public String confirm(@Valid @ModelAttribute Todo todo, BindingResult bindingResult) {
+    public String confirm(@Valid @ModelAttribute Todo todo, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
             return "create";
         }
 
+        model.addAttribute("memoHtml", markdownMemo.render(todo.getMemo()));
         return "create-confirm";
     }
 
@@ -197,7 +205,9 @@ public class HomeController {
      * @throws org.springframework.dao.DataAccessException ToDoのデータベース処理に失敗した場合
      */
     @PostMapping("/todos")
-    public String insert(@ModelAttribute Todo todo, RedirectAttributes redirectAttributes) {
+    public String insert(@Valid @ModelAttribute Todo todo, BindingResult bindingResult,
+            RedirectAttributes redirectAttributes) {
+        if (bindingResult.hasErrors()) return "create";
         todoService.create(todo);
         redirectAttributes.addFlashAttribute("message", "登録しました");
         return "redirect:/todos";
@@ -235,13 +245,14 @@ public class HomeController {
      */
     @PostMapping("/todos/{id}/confirm")
     public String editConfirm(@PathVariable Long id, @Valid @ModelAttribute Todo todo,
-            BindingResult bindingResult) {
+            BindingResult bindingResult, Model model) {
         todo.setId(id);
 
         if (bindingResult.hasErrors()) {
             return "edit";
         }
 
+        model.addAttribute("memoHtml", markdownMemo.render(todo.getMemo()));
         return "edit-confirm";
     }
 
@@ -268,9 +279,10 @@ public class HomeController {
      * @throws org.springframework.dao.DataAccessException ToDoのデータベース処理に失敗した場合
      */
     @PostMapping("/todos/{id}")
-    public String update(@PathVariable Long id, @ModelAttribute Todo todo,
+    public String update(@PathVariable Long id, @Valid @ModelAttribute Todo todo, BindingResult bindingResult,
             RedirectAttributes redirectAttributes) {
         todo.setId(id);
+        if (bindingResult.hasErrors()) return "edit";
         todoService.update(todo);
         redirectAttributes.addFlashAttribute("message", "保存しました");
         return "redirect:/todos";

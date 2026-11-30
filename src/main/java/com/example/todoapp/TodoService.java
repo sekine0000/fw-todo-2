@@ -370,6 +370,7 @@ public class TodoService {
         int length = Math.min(title.codePointCount(0, title.length()), 255 - suffix.length());
         copy.setTitle(title.substring(0, title.offsetByCodePoints(0, length)) + suffix);
         copy.setDetail(source.getDetail());
+        copy.setMemo(source.getMemo());
         copy.setCategory(source.getCategory());
         copy.setPriority(source.getPriority());
         copy.setDueDate(source.getDueDate());

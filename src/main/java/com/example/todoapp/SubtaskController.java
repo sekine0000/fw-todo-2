@@ -9,7 +9,14 @@ import org.springframework.http.HttpStatus;
 @Controller
 public class SubtaskController {
     private final TodoService service;
-    public SubtaskController(TodoService service) { this.service = service; }
+    private final MarkdownMemo markdownMemo;
+    public SubtaskController(TodoService service) { this(service, new MarkdownMemo()); }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public SubtaskController(TodoService service, MarkdownMemo markdownMemo) {
+        this.service = service;
+        this.markdownMemo = markdownMemo;
+    }
 
     @GetMapping("/todos/{id}")
     public String detail(@PathVariable Long id, Model model) {
@@ -19,6 +26,7 @@ public class SubtaskController {
         var children = service.subtasks(id);
         long completed = children.stream().filter(t -> Boolean.TRUE.equals(t.getCompleted())).count();
         model.addAttribute("todo", todo);
+        model.addAttribute("memoHtml", markdownMemo.render(todo.getMemo()));
         model.addAttribute("subtasks", children);
         model.addAttribute("completedCount", completed);
         model.addAttribute("progress", children.isEmpty() ? 0 : completed * 100 / children.size());

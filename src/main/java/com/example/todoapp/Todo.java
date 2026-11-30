@@ -36,6 +36,10 @@ public class Todo {
     @Size(max = 255, message = "メモは255文字以内で入力してください")
     private String detail;
 
+    /** Markdown source, retained for editing. */
+    @Size(max = 16000, message = "Markdownメモは16000文字以内で入力してください")
+    private String memo;
+
     /** 必須のジャンル。 */
     @NotBlank(message = "ジャンルを選んでください")
     private String category;

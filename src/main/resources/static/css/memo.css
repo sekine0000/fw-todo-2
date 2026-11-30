@@ -1,0 +1,8 @@
+.memo-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.memo-panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.memo-panes textarea { width: 100%; min-width: 0; box-sizing: border-box; resize: vertical; font-family: monospace; }
+.memo-preview-pane { min-width: 0; padding: 1rem; border: 1px solid #b8c0cc; border-radius: .5rem; }
+.memo-content { overflow-wrap: anywhere; line-height: 1.7; }
+.memo-content pre { overflow-x: auto; padding: .75rem; background: #f1f4f8; }
+.memo-content blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid #b8c0cc; }
+@media (max-width: 600px) { .memo-panes { grid-template-columns: minmax(0, 1fr); } }

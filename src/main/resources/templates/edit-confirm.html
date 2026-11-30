@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>編集内容の確認</title>
     <link rel="stylesheet" href="/css/style.css?v=20261126-1">
+    <link rel="stylesheet" th:href="@{/css/memo.css}">
 </head>
 <body>
     <div class="container">
@@ -35,9 +36,16 @@
             <span th:text="${todo.completed == true ? '完了' : '未完了'}"></span>
         </p>
 
+        <section aria-label="Markdownメモ">
+            <h2>Markdownメモ</h2>
+            <p th:if="${#strings.isEmpty(todo.memo)}">（入力なし）</p>
+            <div class="memo-content" th:utext="${memoHtml}"></div>
+        </section>
+
         <form class="confirm-actions" th:action="@{/todos/{id}(id=${todo.id})}" th:object="${todo}" method="post">
             <input type="hidden" th:field="*{title}">
             <input type="hidden" th:field="*{detail}">
+            <input type="hidden" th:field="*{memo}">
             <input type="hidden" th:field="*{category}">
             <input type="hidden" th:field="*{priority}">
             <input type="hidden" th:field="*{dueDate}">

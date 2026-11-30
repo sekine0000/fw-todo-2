@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>やることを編集</title>
     <link rel="stylesheet" href="/css/style.css?v=20261126-1">
+    <link rel="stylesheet" th:href="@{/css/memo.css}">
 </head>
 <body>
     <div class="container">
@@ -21,6 +22,26 @@
                 <label class="form-label" for="detail">メモ</label>
                 <input class="form-input" type="text" id="detail" th:field="*{detail}">
                 <p class="error" th:if="${#fields.hasErrors('detail')}" th:errors="*{detail}"></p>
+            </div>
+
+            <div class="form-row" data-memo-editor>
+                <label class="form-label" for="memo">Markdownメモ</label>
+                <p id="memo-help">Markdownで入力できます（最大16000文字）。左に入力、右にプレビューを表示します。</p>
+                <div class="memo-toolbar" role="group" aria-label="Markdown書式">
+                    <button type="button" class="btn sub" data-memo-action="bold" aria-controls="memo">太字</button>
+                    <button type="button" class="btn sub" data-memo-action="list" aria-controls="memo">リスト</button>
+                    <button type="button" class="btn sub" data-memo-action="link" aria-controls="memo">リンク</button>
+                </div>
+                <div class="memo-panes">
+                    <textarea class="form-input" id="memo" th:field="*{memo}" rows="14" maxlength="16000" aria-describedby="memo-help" placeholder="## メモ&#10;- やること"></textarea>
+                    <section class="memo-preview-pane" aria-label="Markdownプレビュー">
+                        <strong>プレビュー</strong>
+                        <div class="memo-content" data-memo-preview></div>
+                    </section>
+                </div>
+                <p data-memo-status role="status"></p>
+                <p class="error" th:if="${#fields.hasErrors('memo')}" th:errors="*{memo}"></p>
+                <noscript>プレビューとツールバーにはJavaScriptが必要です。メモの入力・保存は利用できます。</noscript>
             </div>
 
             <div class="form-row">
@@ -69,5 +90,8 @@
         </form>
     </div>
     <script th:src="@{/js/smart-date.js}" defer></script>
+    <script th:src="@{/vendor/marked-18.3.0.js}" defer></script>
+    <script th:src="@{/vendor/purify-3.5.0.min.js}" defer></script>
+    <script th:src="@{/js/todo-memo.js}" defer></script>
 </body>
 </html>

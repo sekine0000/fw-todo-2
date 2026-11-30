@@ -13,6 +13,7 @@ public class TodoDto {
     private Long id;
     private String title;
     private String detail;
+    private String memo;
     private String category;
     private Integer priority;
     private LocalDate dueDate;
@@ -26,6 +27,7 @@ public class TodoDto {
         dto.id = todo.getId();
         dto.title = todo.getTitle();
         dto.detail = todo.getDetail();
+        dto.memo = todo.getMemo();
         dto.category = todo.getCategory();
         dto.priority = todo.getPriority();
         dto.dueDate = todo.getDueDate();

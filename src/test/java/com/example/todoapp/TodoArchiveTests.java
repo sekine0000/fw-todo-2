@@ -28,7 +28,7 @@ class TodoArchiveTests {
         // Keep this database alive across mapper connections.
         ds.setUrl(ds.getUrl() + ";DB_CLOSE_DELAY=-1");
         jdbc = new JdbcTemplate(ds);
-        jdbc.execute("CREATE TABLE todos (id BIGINT PRIMARY KEY, parent_id BIGINT REFERENCES todos(id) ON DELETE CASCADE, title VARCHAR(255), detail VARCHAR(255), category VARCHAR(255), priority INT, due_date DATE, completed BOOLEAN, completed_at TIMESTAMP, deleted_at TIMESTAMP, display_order INT DEFAULT 0, pinned BOOLEAN DEFAULT FALSE, created_at TIMESTAMP, updated_at TIMESTAMP)");
+        jdbc.execute("CREATE TABLE todos (id BIGINT PRIMARY KEY, parent_id BIGINT REFERENCES todos(id) ON DELETE CASCADE, title VARCHAR(255), detail VARCHAR(255), memo TEXT, category VARCHAR(255), priority INT, due_date DATE, completed BOOLEAN, completed_at TIMESTAMP, deleted_at TIMESTAMP, display_order INT DEFAULT 0, pinned BOOLEAN DEFAULT FALSE, created_at TIMESTAMP, updated_at TIMESTAMP)");
         var initializer = new ArchiveSchemaInitializer(ds);
         initializer.afterPropertiesSet();
         initializer.afterPropertiesSet();

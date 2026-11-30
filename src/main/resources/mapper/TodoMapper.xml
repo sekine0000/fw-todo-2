@@ -47,14 +47,14 @@
         </choose>
     </select>
     <select id="searchPage" resultType="com.example.todoapp.Todo">
-        SELECT id, parent_id, display_order, title, detail, category, priority, due_date, completed, pinned, completed_at, created_at, updated_at
+        SELECT id, parent_id, display_order, title, detail, memo, category, priority, due_date, completed, pinned, completed_at, created_at, updated_at
         FROM todos
         <where><include refid="listConditions" /></where>
         <include refid="listOrder" />
         LIMIT 10 OFFSET #{offset}
     </select>
     <select id="search" resultType="com.example.todoapp.Todo">
-        SELECT id, parent_id, display_order, title, detail, category, priority, due_date, completed, completed_at, created_at, updated_at
+        SELECT id, parent_id, display_order, title, detail, memo, category, priority, due_date, completed, completed_at, created_at, updated_at
         FROM todos
         <where>
             <include refid="listConditions" />
@@ -77,25 +77,26 @@
         </choose>
     </select>
     <select id="findById" resultType="com.example.todoapp.Todo">
-        SELECT id, parent_id, display_order, title, detail, category, priority, due_date, completed, completed_at, created_at, updated_at
+        SELECT id, parent_id, display_order, title, detail, memo, category, priority, due_date, completed, completed_at, created_at, updated_at
         FROM todos
         WHERE id = #{id} AND deleted_at IS NULL AND archived = FALSE
     </select>
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO todos (parent_id, title, detail, category, priority, due_date, completed)
-        VALUES (#{parentId}, #{title}, #{detail}, #{category}, #{priority}, #{dueDate}, COALESCE(#{completed}, FALSE))
+        INSERT INTO todos (parent_id, title, detail, memo, category, priority, due_date, completed)
+        VALUES (#{parentId}, #{title}, #{detail}, #{memo}, #{category}, #{priority}, #{dueDate}, COALESCE(#{completed}, FALSE))
     </insert>
     <insert id="insertBatch" useGeneratedKeys="true" keyProperty="todos.id">
-        INSERT INTO todos (title, detail, category, priority, due_date, completed)
+        INSERT INTO todos (title, detail, memo, category, priority, due_date, completed)
         VALUES
         <foreach collection="todos" item="todo" separator=",">
-            (#{todo.title}, #{todo.detail}, #{todo.category}, #{todo.priority}, #{todo.dueDate}, FALSE)
+            (#{todo.title}, #{todo.detail}, #{todo.memo}, #{todo.category}, #{todo.priority}, #{todo.dueDate}, FALSE)
         </foreach>
     </insert>
     <update id="update">
         UPDATE todos
         SET title = #{title},
             detail = #{detail},
+            memo = #{memo},
             category = #{category},
             priority = #{priority},
             due_date = #{dueDate},
@@ -163,7 +164,7 @@
         , id ASC
     </sql>
     <select id="searchTrashPage" resultType="com.example.todoapp.Todo">
-        SELECT id, parent_id, display_order, title, detail, category, priority, due_date, completed, completed_at, created_at, updated_at
+        SELECT id, parent_id, display_order, title, detail, memo, category, priority, due_date, completed, completed_at, created_at, updated_at
         FROM todos WHERE <include refid="trashConditions" />
         <include refid="trashOrder" />
         LIMIT 10 OFFSET #{offset}
