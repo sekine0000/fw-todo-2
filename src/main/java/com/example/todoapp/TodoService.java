@@ -25,6 +25,18 @@ public class TodoService {
 
     private final TodoHistoryMapper historyMapper;
 
+    private WebhookEventPublisher webhooks;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public TodoService(TodoMapper todoMapper, TodoHistoryMapper historyMapper, WebhookEventPublisher webhooks) {
+        this(todoMapper, historyMapper);
+        this.webhooks = webhooks;
+    }
+
+    private void webhook(String type, Todo todo) {
+        if (webhooks != null && todo != null) webhooks.publish(type, todo);
+    }
+
 
     /**
      * 依存するサービスまたはマッパーを受け取って構築する。
@@ -155,6 +167,7 @@ public class TodoService {
         todoMapper.insert(todo);
         if (todo.getParentId() != null) refreshParent(todo.getParentId());
         historyMapper.insert(todo.getId(), "CREATE");
+        webhook("task.created", todo);
         log.info("登録: id={}", todo.getId());
     }
 
@@ -162,7 +175,10 @@ public class TodoService {
     public void createBatch(List<Todo> todos) {
         if (todos.isEmpty()) return;
         todoMapper.insertBatch(todos);
-        todos.forEach(todo -> historyMapper.insert(todo.getId(), "CREATE"));
+        todos.forEach(todo -> {
+            historyMapper.insert(todo.getId(), "CREATE");
+            webhook("task.created", todo);
+        });
     }
 
     /**
@@ -206,6 +222,7 @@ public class TodoService {
         todoMapper.restoreById(id);
         if (stored != null && stored.getParentId() != null) refreshParent(stored.getParentId());
         historyMapper.insert(id, "RESTORE");
+        if (stored != null) webhook("task.updated", todoMapper.findById(id));
         log.info("復元: id={}", id);
     }
 
@@ -229,6 +246,7 @@ public class TodoService {
         todoMapper.update(todo);
         if (stored != null && stored.getParentId() != null) refreshParent(stored.getParentId());
         historyMapper.insert(todo.getId(), "UPDATE");
+        if (stored != null) webhook("task.updated", todoMapper.findById(todo.getId()));
         log.info("編集: id={}", todo.getId());
     }
 
@@ -246,6 +264,7 @@ public class TodoService {
         todoMapper.deleteById(id);
         if (stored != null && stored.getParentId() != null) refreshParent(stored.getParentId());
         historyMapper.insert(id, "DELETE");
+        webhook("task.deleted", stored);
         log.info("削除: id={}", id);
     }
 
@@ -258,6 +277,7 @@ public class TodoService {
     @Auditable(action = "TOGGLE_PINNED")
     public void togglePinned(Long id) {
         todoMapper.togglePinned(id);
+        webhook("task.updated", todoMapper.findById(id));
         historyMapper.insert(id, "TOGGLE_PINNED");
     }
 
@@ -280,7 +300,10 @@ public class TodoService {
             if (stored != null && stored.getParentId() != null) parents.add(stored.getParentId());
         }
         parents.forEach(this::lockParent);
+        var deletedTasks = ids.stream().distinct().map(todoMapper::findById)
+                .filter(java.util.Objects::nonNull).toList();
         int deleted = todoMapper.deleteByIds(ids);
+        deletedTasks.forEach(todo -> webhook("task.deleted", todo));
         for (Long parentId : parents) {
             if (todoMapper.findForUpdate(parentId) != null) refreshParent(parentId);
         }
@@ -314,6 +337,7 @@ public class TodoService {
         if (changed.isEmpty()) return 0;
         int updated = todoMapper.updateStatusByIds(changed, completed);
         changed.forEach(id -> historyMapper.insert(id, "UPDATE"));
+        changed.forEach(id -> webhook("task.updated", todoMapper.findById(id)));
         parents.forEach(this::refreshParent);
         return updated;
     }
@@ -393,6 +417,7 @@ public class TodoService {
             parent.setCompleted(completed);
             todoMapper.update(parent);
             historyMapper.insert(parentId, "UPDATE");
+            webhook("task.updated", parent);
         }
     }
 
@@ -422,8 +447,9 @@ public class TodoService {
     @Auditable(action = "DELETE")
     public void deleteSubtask(Long parentId, Long id) {
         lockParent(parentId);
-        requireSubtask(parentId, id);
+        Todo removed = requireSubtask(parentId, id);
         todoMapper.removeSubtask(parentId, id);
+        webhook("task.deleted", removed);
         historyMapper.insert(id, "DELETE");
         refreshParent(parentId);
     }

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Webhook管理</title>
+<th:block th:replace="~{fragments/theme :: head}"></th:block>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<style>body{font-family:sans-serif;max-width:1200px;margin:32px auto;padding:16px}table{border-collapse:collapse;width:100%;margin:24px 0}th,td{padding:10px;border:1px solid #ddd;text-align:left;overflow-wrap:anywhere}input,select,button{padding:8px;margin:4px}form.inline{display:inline}input[type=url]{width:360px}.error{color:#b00}</style></head>
+<body><div th:replace="~{fragments/theme :: toggle}"></div>
+<h1>Webhook管理</h1><a th:href="@{/}">タスク一覧</a> | <a th:href="@{/admin/webhooks}">ログを再読み込み</a>
+<p class="error" th:if="${error}" th:text="${error}"></p><p th:if="${message}" th:text="${message}"></p>
+<h2>追加</h2><form method="post" th:action="@{/admin/webhooks}">
+<label>送信先URL <input type="url" name="url" required maxlength="2048" placeholder="https://example.com/webhook"></label>
+<label>イベント <select name="eventType"><option value="*">すべて</option><option value="task.created">タスク作成</option><option value="task.updated">タスク更新</option><option value="task.deleted">タスク削除</option></select></label>
+<label>シークレット <input type="password" name="secret" required maxlength="255" autocomplete="new-password"></label><button>追加</button></form>
+<p>署名: X-Webhook-Signature = sha256= + POST本文のHMAC-SHA256（16進数）。シークレットは登録後に表示しません。</p>
+<h2>登録済みWebhook</h2><table><thead><tr><th>ID</th><th>URL</th><th>イベント</th><th>操作</th></tr></thead><tbody>
+<tr th:each="hook : ${webhooks}"><td th:text="${hook.id}"></td><td th:text="${hook.url}"></td><td th:text="${hook.eventType}"></td><td>
+<form class="inline" method="post" th:action="@{/admin/webhooks/{id}/test(id=${hook.id})}"><button>テスト送信</button></form>
+<form class="inline" method="post" th:action="@{/admin/webhooks/{id}/delete(id=${hook.id})}"><button>削除</button></form></td></tr>
+<tr th:if="${#lists.isEmpty(webhooks)}"><td colspan="4">登録はありません。</td></tr></tbody></table>
+<h2>送信ログ（最新100件）</h2><table><thead><tr><th>日時</th><th>Webhook ID</th><th>イベント / ID</th><th>HTTP</th><th>結果</th></tr></thead><tbody>
+<tr th:each="entry : ${logs}"><td th:text="${entry.createdAt}"></td><td th:text="${entry.webhookId}"></td><td><span th:text="${entry.eventType}"></span><br><small th:text="${entry.eventId}"></small></td><td th:text="${entry.statusCode}"></td><td><span th:text="${entry.success ? '成功' : '失敗'}"></span>: <span th:text="${entry.message}"></span></td></tr>
+<tr th:if="${#lists.isEmpty(logs)}"><td colspan="5">送信ログはありません。</td></tr></tbody></table></body></html>

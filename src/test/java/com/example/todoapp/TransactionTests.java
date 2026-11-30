@@ -81,7 +81,8 @@ class TransactionTests {
         context.registerBean(TodoTemplateService.class, () -> new TodoTemplateService(
                 context.getBean(TodoTemplateMapper.class), context.getBean("todoService", TodoService.class),
                 context.getBean(jakarta.validation.Validator.class)));
-        context.register(AuditLogService.class, TodoService.class, com.example.todoapp.aspect.AuditAspect.class);
+        context.register(AuditLogService.class, TodoService.class, WebhookEventPublisher.class,
+                com.example.todoapp.aspect.AuditAspect.class);
         context.registerBean(CheckedFailureService.class, () -> new CheckedFailureService(
                 todos, history));
         context.refresh();
