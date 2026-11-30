@@ -23,7 +23,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 class HolidayApiTests {
-    private static final String URL = "https://holidays-jp.github.invalid/api/v1/date.json";
+    private static final String URL = "https://holidays-jp.github.io/api/v1/date.json";
 
     @Test
     void connectionFailuresReturnEmptyObjectWithHeader() throws Exception {

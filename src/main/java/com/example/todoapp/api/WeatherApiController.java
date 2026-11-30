@@ -17,7 +17,7 @@ public class WeatherApiController {
         this.weatherClient = weatherClient;
     }
 
-    @GetMapping("/api/weather")
+    @GetMapping({"/api/weather", "/calendar/weather"})
     public ResponseEntity<Map<String, String>> weather(
             @RequestParam(name = "latitude") double latitude,
             @RequestParam(name = "longitude") double longitude,

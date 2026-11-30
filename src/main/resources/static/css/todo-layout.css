@@ -1,0 +1,57 @@
+.todo-page .container { max-width: 1120px; padding-top: 16px; }
+.todo-page .theme-toolbar { max-width: 1120px; gap: 16px; align-items: center; }
+.todo-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.todo-header .page-title { margin: 0; }
+.page-eyebrow { margin: 0 0 4px; color: var(--text-muted); font-size: 13px; }
+.page-description { margin: 6px 0 0; color: var(--text-muted); font-size: 14px; }
+.workspace-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 24px; }
+.workspace-nav > a, .workspace-menu > summary { display: block; padding: 8px 16px; color: var(--text); text-decoration: none; border-radius: 6px; }
+.workspace-nav > a[aria-current="page"] { background: var(--surface); color: var(--accent); font-weight: 700; }
+.workspace-nav > a:hover, .workspace-menu > summary:hover { background: var(--surface-hover); }
+.workspace-menu { margin-left: auto; }
+.workspace-menu > summary { display: list-item; list-style-position: inside; }
+.workspace-menu[open] { flex-basis: 100%; }
+.workspace-menu-content { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 20px; margin-top: 8px; background: var(--surface); border-radius: 8px; }
+.workspace-menu-content h2 { font-size: 14px; margin: 0 0 8px; color: var(--text-muted); }
+.workspace-menu-content a { display: block; padding: 6px 0; color: var(--text); }
+.todo-page summary { cursor: pointer; }
+.todo-page summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.todo-page .quick-add-bar { position: static; border: 1px solid var(--border-subtle); border-radius: 10px; box-shadow: none; margin: 0 0 20px; padding: 16px 20px; }
+.todo-page .quick-add-bar > label { display: block; font-weight: 600; margin-bottom: 8px; }
+.todo-page .quick-add-bar p:empty, .todo-page #favorite-status:empty, .todo-page #reorder-status:empty { margin: 0; }
+.todo-page .search-bar { background: var(--surface); padding: 16px; border-radius: 8px; gap: 12px 20px; }
+.todo-page .search-bar > div:first-child { flex: 1 1 220px; }
+.todo-page .search-bar .form-input { width: 100%; }
+.todo-page .search-bar .form-label { font-size: 13px; color: var(--text-muted); }
+.support-panels { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 16px 0; }
+.support-panel { border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--background); }
+.support-panel > summary { padding: 10px 16px; font-size: 14px; }
+.support-panel[open] { flex-basis: 100%; }
+.support-panel > section { margin: 0; padding: 16px; border: 0; }
+.support-panel h2 { margin-top: 0; font-size: 18px; }
+.support-panel #save-search-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.support-panel #saved-search-name { flex: 1 1 200px; width: auto; }
+.todo-page .export-menu { margin: 0 0 16px; }
+.todo-page .export-menu > summary { background: var(--surface); color: var(--text); border-color: var(--border-subtle); }
+.bulk-actions { padding: 12px 16px; margin-bottom: 16px; border: 1px solid var(--border-subtle); border-radius: 8px; }
+.bulk-actions > summary { color: var(--text-muted); font-size: 14px; }
+.bulk-actions form > p { font-size: 13px; color: var(--text-muted); }
+.todo-page .todo-table th, .todo-page .todo-table td { border: 0; border-bottom: 1px solid var(--border-subtle); padding: 12px 10px; vertical-align: top; }
+.todo-page .todo-table th { font-size: 13px; color: var(--text-muted); }
+.todo-page .todo-table td:first-child { white-space: nowrap; }
+.row-actions > summary { white-space: nowrap; color: var(--accent); padding: 2px 0; }
+.row-actions-content { min-width: 180px; padding: 12px; margin-top: 8px; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 8px; }
+.row-actions-content form { margin: 0 0 10px; }
+.row-actions-content label { display: block; font-size: 13px; margin-bottom: 6px; }
+.todo-page #todo-live-status { margin: 24px 0 0; color: var(--text-muted); font-size: 12px; text-align: right; }
+@media (max-width: 640px) {
+    .todo-header { align-items: flex-start; }
+    .todo-header .page-title { font-size: 23px; }
+    .todo-header > .btn { white-space: nowrap; padding: 8px 12px; }
+    .workspace-nav > a, .workspace-menu > summary { padding: 8px 10px; }
+    .workspace-menu { margin-left: 0; }
+    .workspace-menu-content { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .quick-add-controls { flex-wrap: wrap; }
+    .todo-page .quick-add-bar { padding: 12px; }
+    .support-panel { flex: 1 1 auto; }
+}

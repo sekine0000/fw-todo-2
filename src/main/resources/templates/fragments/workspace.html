@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ja" xmlns:th="http://www.thymeleaf.org"><body>
+        <nav th:fragment="navigation(active)" class="workspace-nav" aria-label="ワークスペース">
+            <a th:href="@{/todos}" th:attr="aria-current=${active == 'list' ? 'page' : null}">一覧</a>
+            <a th:href="@{/kanban}" th:attr="aria-current=${active == 'kanban' ? 'page' : null}">カンバン</a>
+            <a th:href="@{/calendar}" th:attr="aria-current=${active == 'calendar' ? 'page' : null}">カレンダー</a>
+            <details class="workspace-menu">
+                <summary>その他の機能</summary>
+                <div class="workspace-menu-content">
+                    <section>
+                        <h2>振り返り</h2>
+                        <a th:href="@{/dashboard}">ダッシュボード</a>
+                        <a th:href="@{/burndown}">バーンダウン</a>
+                        <a th:href="@{/weekly-reports}">週次レポート</a>
+                    </section>
+                    <section>
+                        <h2>タスクの管理</h2>
+                        <a th:href="@{/templates}">テンプレート</a>
+                        <a th:href="@{/todos/import}">CSV一括インポート</a>
+                        <a th:href="@{/todo/archive}">アーカイブを見る</a>
+                        <a th:href="@{/todos(trash=1)}">削除済みを見る</a>
+                        <a th:href="@{/operation-history}">操作履歴・Undo</a>
+                    </section>
+                    <section>
+                        <h2>設定・管理</h2>
+                        <a th:href="@{/settings/notifications}">通知設定</a>
+                        <a th:href="@{/settings/2fa}">二要素認証の設定</a>
+                        <a th:href="@{/admin/webhooks}">Webhook管理</a>
+                        <a th:href="@{/admin/audit-logs}">管理者向け監査ログ</a>
+                    </section>
+                </div>
+            </details>
+        </nav>
+</body></html>

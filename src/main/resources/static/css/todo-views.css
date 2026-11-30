@@ -25,6 +25,11 @@
     outline-offset: 3px;
 }
 .todo-view { max-width: 100%; }
+.completion-toggle { min-height: 44px; min-width: 72px; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--background); color: var(--text); font: inherit; cursor: pointer; }
+.completion-toggle:hover { background: var(--surface-hover); }
+.completion-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.completion-toggle:disabled { cursor: wait; opacity: .65; }
+#completion-status:empty { margin: 0; }
 .view-table { overflow-x: auto; }
 .view-table .todo-table { min-width: 720px; }
 .todo-view:is(.view-list, .view-grid) .todo-table { display: block; }
@@ -68,6 +73,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 16px;
 }
+.view-list td.todo-selection-cell,
+.view-list td.todo-selection-cell + td { grid-column: 1 / -1; }
 .view-list td:last-child { grid-column: 1 / -1; }
 .todo-view:is(.view-list, .view-grid) tbody tr.todo-overdue {
     background: var(--overdue-background);

@@ -14,23 +14,22 @@
     <link rel="stylesheet" th:href="@{/css/export.css}">
     <link rel="stylesheet" th:href="@{/css/todo-views.css}">
     <link rel="stylesheet" th:href="@{/css/todo-live.css}">
+    <link rel="stylesheet" th:href="@{/css/todo-layout.css}">
 </head>
-<body>
+<body class="todo-page">
     <div th:replace="~{fragments/theme :: toggle}"></div>
     <div class="container">
-        <p id="todo-live-status" role="status" aria-live="polite" th:attr="data-events-url=@{/todos/events}">リアルタイム接続中…</p>
-        <p><a th:href="@{/weekly-reports}">週次レポート</a></p>
-        <p><a th:href="@{/settings/notifications}">通知設定</a></p>
-        <p><a th:href="@{/settings/2fa}">二要素認証の設定</a></p>
-        <section id="todo-progress" class="todo-progress" th:unless="${trash}"
-                 th:attr="data-url=@{/todos/progress}" aria-labelledby="progress-heading">
-            <h2 id="progress-heading">タスクの進捗</h2>
-            <p class="progress-note">全カテゴリの親タスクを集計（削除済み・アーカイブ済みを除く）</p>
-            <div data-overall></div>
-            <h3>カテゴリ別</h3>
-            <div data-categories></div>
-            <p class="progress-note" data-status role="status" aria-live="polite">進捗を読み込み中…</p>
-        </section>
+        <header class="todo-header">
+            <div>
+                <p class="page-eyebrow">タスク管理</p>
+                <h1 class="page-title" th:text="${trash ? '削除済みのやること' : 'やること一覧'}">やること一覧</h1>
+                <p class="page-description">今日のやることを、ひとつずつ。</p>
+            </div>
+            <a class="btn" th:href="@{/todos/new}">＋ 新規登録</a>
+        </header>
+        <nav th:replace="~{fragments/workspace :: navigation(${trash ? 'trash' : 'list'})}"></nav>
+        <p class="flash" role="status" th:if="${message}" th:text="${message}"></p>
+        <a class="link" th:if="${trash}" th:href="@{/todos}">一覧に戻る</a>
         <form id="quick-add-form" class="quick-add-bar" th:unless="${trash}"
               th:action="@{/api/todo}" method="post" novalidate>
             <label for="quick-title">タスクを追加</label>
@@ -44,23 +43,6 @@
             <p id="quick-add-error" class="quick-add-error" role="alert" hidden></p>
             <span id="quick-add-status" role="status" aria-live="polite"></span>
         </form>
-        <a th:href="@{/admin/audit-logs}">管理者向け監査ログ</a>
-        <p class="flash" role="status" th:if="${message}" th:text="${message}"></p>
-
-        <a class="link" th:href="@{/todo/archive}">アーカイブを見る</a><h1 class="page-title" th:text="${trash ? '削除済みのやること' : 'やること一覧'}">やること一覧</h1>
-
-        <a class="link" th:unless="${trash}" th:href="@{/todos(trash=1)}">削除済みを見る</a>
-        <a class="link" th:if="${trash}" th:href="@{/todos}">一覧に戻る</a>
-        <a class="btn" th:href="@{/todos/new}">新規登録</a>
-        <a class="btn sub" th:href="@{/todos/import}">CSV一括インポート</a>
-        <a class="btn sub" th:href="@{/templates}">テンプレート</a>
-        <a class="btn sub" th:href="@{/operation-history}">操作履歴・Undo</a>
-        <a class="btn sub" th:href="@{/admin/webhooks}">Webhook管理</a>
-        <a class="link" th:href="@{/kanban}">カンバンで見る</a>
-        <a class="link" th:href="@{/calendar}">カレンダーで見る</a>
-        <a class="link" th:href="@{/dashboard}">ダッシュボード</a>
-        <a class="link" th:href="@{/burndown}">バーンダウン</a>
-
 <p th:unless="${trash}">
     <a class="btn sub" th:attr="aria-pressed=${favoriteOnly}"
        th:href="@{/todos(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},favoriteOnly=${!favoriteOnly})}"
@@ -99,6 +81,19 @@
             <a class="link" th:href="@{/todos(keyword=${keyword}, category=${category}, order='desc', showCompleted=${showCompleted}, trash=${trash ? 1 : null}, favoriteOnly=${favoriteOnly})}">期限が遠い順</a>
         </form>
 
+        <div class="support-panels">
+            <details class="support-panel" th:unless="${trash}"><summary>進捗を確認</summary>
+        <section id="todo-progress" class="todo-progress" th:unless="${trash}"
+                 th:attr="data-url=@{/todos/progress}" aria-labelledby="progress-heading">
+            <h2 id="progress-heading">タスクの進捗</h2>
+            <p class="progress-note">全カテゴリの親タスクを集計（削除済み・アーカイブ済みを除く）</p>
+            <div data-overall></div>
+            <h3>カテゴリ別</h3>
+            <div data-categories></div>
+            <p class="progress-note" data-status role="status" aria-live="polite">進捗を読み込み中…</p>
+        </section>
+            </details>
+            <details class="support-panel"><summary>保存済み検索</summary>
         <section id="saved-searches" th:attr="data-url=@{/api/saved-searches},data-todos-url=@{/todos}" aria-labelledby="saved-searches-heading">
             <h2 id="saved-searches-heading">保存済み検索（使用頻度順）</h2>
             <form id="save-search-form">
@@ -110,19 +105,8 @@
             <p id="saved-search-status" role="status" aria-live="polite"></p>
             <ul id="saved-search-list"></ul>
         </section>
-        <script th:src="@{/js/saved-searches.js}" defer></script>
-
-        <details class="export-menu">
-            <summary class="btn">ダウンロード ▾</summary>
-            <ul>
-                <li><a th:href="@{/export/excel(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">Excel（.xlsx）</a></li>
-                <li><a th:href="@{/export/pdf(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">PDF（.pdf）</a></li>
-                <li><a th:href="@{/api/todos.csv(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">CSV（.csv）</a></li>
-            </ul>
-        </details>
-
-        <p id="todo-empty" th:if="${#lists.isEmpty(todos)}" th:text="${trash ? '削除済みのやることはありません' : 'まだ1件も登録されていません'}"></p>
-
+            </details>
+            <details class="support-panel" th:unless="${trash}"><summary>期限カウントダウン</summary>
         <section class="deadline-section" th:unless="${trash}" aria-labelledby="deadline-heading">
             <h2 id="deadline-heading">期限カウントダウン</h2>
             <p>表示中のページの未完了タスクが対象です。期限日の終了まで（<span th:text="${countdownZone}"></span>）。</p>
@@ -139,8 +123,24 @@
                 </article>
             </div>
         </section>
+            </details>
+        </div>
+        <script th:src="@{/js/saved-searches.js}" defer></script>
+
+        <details class="export-menu">
+            <summary class="btn">ダウンロード ▾</summary>
+            <ul>
+                <li><a th:href="@{/export/excel(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">Excel（.xlsx）</a></li>
+                <li><a th:href="@{/export/pdf(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">PDF（.pdf）</a></li>
+                <li><a th:href="@{/api/todos.csv(keyword=${keyword},category=${category},order=${order},showCompleted=${showCompleted},trash=${trash ? 1 : null},favoriteOnly=${favoriteOnly})}">CSV（.csv）</a></li>
+            </ul>
+        </details>
+
+        <p id="todo-empty" th:if="${#lists.isEmpty(todos)}" th:text="${trash ? '削除済みのやることはありません' : 'まだ1件も登録されていません'}"></p>
+
         <div id="deadline-toasts" class="deadline-toasts" role="status" aria-live="polite" aria-relevant="additions"></div>
 
+        <details class="bulk-actions" th:unless="${trash}"><summary>複数のタスクをまとめて操作</summary>
         <form id="bulk-delete-form" method="post" th:action="@{/todos/bulk-delete}"
               th:unless="${trash}">
             <input type="hidden" name="keyword" th:value="${keyword}">
@@ -158,6 +158,7 @@
             <button id="bulk-delete-button" class="btn" type="submit" disabled>選択した項目を削除</button>
         </form>
 
+        </details>
         <p th:if="${!trash and order == 'manual'}">行をドラッグして並び替えできます（表示中のページ内）。</p>
         <p id="reorder-status" role="status" aria-live="polite"></p>
         <div id="todo-view-controls" class="todo-view-controls" role="group" aria-label="タスク一覧の表示モード" hidden>
@@ -165,7 +166,8 @@
             <button type="button" data-todo-view="grid" aria-controls="todo-view" aria-pressed="false">グリッド</button>
             <button type="button" data-todo-view="table" aria-controls="todo-view" aria-pressed="true">テーブル</button>
         </div>
-        <div id="todo-view" class="todo-view view-table" role="region" aria-label="タスク一覧" tabindex="0">
+        <p id="completion-status" role="status" aria-live="polite"></p>
+        <div id="todo-view" class="todo-view view-table" role="region" aria-label="タスク一覧" tabindex="0" th:attr="data-todos-url=@{/todos/}">
         <table class="todo-table" th:hidden="${#lists.isEmpty(todos)}">
             <thead>
                 <tr>
@@ -203,6 +205,9 @@
                               th:text="${#temporals.format(todo.completedAt, 'yyyy-MM-dd')}"></span>
                     </td>
                     <td>
+                        <details class="row-actions" th:unless="${trash}">
+                            <summary th:attr="aria-label=${todo.title + 'の操作'}">操作</summary>
+                            <div class="row-actions-content">
                         <form th:unless="${trash}" method="post" th:action="@{/todos/{id}/pin(id=${todo.id})}">
                             <input type="hidden" name="keyword" th:value="${keyword}">
                             <input type="hidden" name="category" th:value="${category}">
@@ -218,6 +223,8 @@
                         </form>
                         <form th:if="${!trash and todo.completed}" method="post" th:action="@{/todo/{id}/archive(id=${todo.id})}"><button class="btn" type="submit">アーカイブ</button></form><a class="link" th:unless="${trash}" th:href="@{/todos/{id}/edit(id=${todo.id})}">編集</a>
                         <a class="link" th:unless="${trash}" th:href="@{/todos/{id}/delete(id=${todo.id})}">削除</a>
+                            </div>
+                        </details>
                         <form th:if="${trash}" method="post" th:action="@{/todos/{id}/restore(id=${todo.id}, trash=1)}">
                             <button class="btn" type="submit">戻す</button>
                         </form>
@@ -234,6 +241,7 @@
                    th:text="${number}"></a>
             </th:block>
         </nav>
+        <p id="todo-live-status" role="status" aria-live="polite" th:attr="data-events-url=@{/todos/events}">リアルタイム接続中…</p>
     </div>
     <script th:src="@{/js/todo-favorite.js}" defer></script>
     <script th:src="@{/js/todo-progress.js}" defer></script>
@@ -241,6 +249,7 @@
     <script th:src="@{/js/todo-reorder.js}" defer></script>
     <script th:src="@{/js/todo-quick-add.js}" defer></script>
     <script th:src="@{/js/todo-views.js}" defer></script>
+    <script th:src="@{/js/todo-completion.js}" defer></script>
     <script th:src="@{/js/todo-live.js}" defer></script>
     <script>
         const bulkDeleteForm = document.getElementById('bulk-delete-form');
@@ -250,6 +259,7 @@
             const deleteButton = document.getElementById('bulk-delete-button');
             const updateSelection = () => {
                 const count = checkboxes().filter(checkbox => checkbox.checked).length;
+                if (count > 0) bulkDeleteForm.closest('details').open = true;
                 selectAll.checked = count === checkboxes().length;
                 selectAll.indeterminate = count > 0 && count < checkboxes().length;
                 deleteButton.disabled = count === 0;

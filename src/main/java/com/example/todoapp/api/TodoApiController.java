@@ -84,7 +84,7 @@ public class TodoApiController {
      * @return 検索結果。該当しない場合は空リスト
      * @throws org.springframework.dao.DataAccessException ToDoのデータベース処理に失敗した場合
      */
-    @GetMapping("/api/todos")
+    @GetMapping({"/api/todos", "/calendar/todos"})
     public List<TodoDto> todos(
             @RequestParam(name = "keyword", defaultValue = "") String keyword,
             @RequestParam(name = "category", defaultValue = "") String category,

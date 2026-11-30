@@ -40,6 +40,9 @@ public class AuditSecurityConfiguration {
                         .requireCsrfProtectionMatcher(request ->
                         ("POST".equals(request.getMethod())
                                 && request.getRequestURI().substring(request.getContextPath().length())
+                                        .matches("/todos/[^/]+/completion")) ||
+                        ("POST".equals(request.getMethod())
+                                && request.getRequestURI().substring(request.getContextPath().length())
                                         .matches("/api/saved-searches(?:/.*)?")) ||
                         (("PUT".equals(request.getMethod()) || "DELETE".equals(request.getMethod()))
                           && request.getRequestURI().substring(request.getContextPath().length()).matches("/api/label-colors(?:/.*)?")) ||

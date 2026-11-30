@@ -5,6 +5,8 @@
 画面内の API 呼び出しもログインが必要です。`/api/**` 以外の公開ルート・MCP は対象外です。
 公開タスク画面の進捗取得・リアルタイム接続は、それぞれ `/todos/progress`・`/todos/events` を使います。
 既存の `/api/todos/progress`・`/api/todos/events` は引き続き認証が必要です。
+公開カレンダーは読み取り専用の `/calendar/todos`・`/calendar/holidays`・`/calendar/weather` を使います。
+対応する `/api/todos`・`/api/holidays`・`/api/weather` の認証要件は変わりません。
 
 ## 発行と管理
 

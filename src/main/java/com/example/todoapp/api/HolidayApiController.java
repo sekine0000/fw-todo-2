@@ -19,7 +19,7 @@ public class HolidayApiController {
         this.holidayClient = holidayClient;
     }
 
-    @GetMapping("/api/holidays")
+    @GetMapping({"/api/holidays", "/calendar/holidays"})
     public ResponseEntity<Map<String, String>> holidays(
             @RequestParam(name = "from", required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,

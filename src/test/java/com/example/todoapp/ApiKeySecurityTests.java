@@ -13,7 +13,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest({ApiKeyController.class, FavoriteController.class,
-        com.example.todoapp.api.ProgressController.class, TodoSseController.class})
+        com.example.todoapp.api.ProgressController.class, TodoSseController.class,
+        com.example.todoapp.api.TodoApiController.class,
+        com.example.todoapp.api.HolidayApiController.class,
+        com.example.todoapp.api.WeatherApiController.class})
 @Import(AuditSecurityConfiguration.class)
 class ApiKeySecurityTests {
     @Autowired MockMvc mvc;
@@ -21,6 +24,40 @@ class ApiKeySecurityTests {
     @MockitoBean ApiKeyMapper mapper;
     @MockitoBean FavoriteService favorites;
     @MockitoBean ProgressMapper progress;
+    @MockitoBean TodoService todos;
+    @MockitoBean com.example.todoapp.api.HolidayClient holidays;
+    @MockitoBean com.example.todoapp.api.WeatherClient weather;
+
+    @Test void publicCalendarLoadsDatesWithoutExposingAuthenticatedApiRoutes() throws Exception {
+        var from = java.time.LocalDate.of(2026, 11, 1);
+        var to = java.time.LocalDate.of(2026, 11, 30);
+        var task = new Todo();
+        task.setId(42L);
+        task.setTitle("打ち合わせ");
+        task.setDueDate(from.plusDays(3));
+        when(todos.search("", "", "asc", from, to)).thenReturn(List.of(task));
+        when(holidays.fetchHolidays()).thenReturn(new com.example.todoapp.api.HolidayClient.Result(
+                java.util.Map.of("2026-11-03", "文化の日", "2026-12-01", "範囲外"), false));
+        when(weather.fetchWeather(35, 139, from, to)).thenReturn(
+                new com.example.todoapp.api.WeatherClient.Result(java.util.Map.of("2026-11-04", "晴れ"), false));
+        mvc.perform(get("/calendar/todos").param("from", from.toString()).param("to", to.toString()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].id").value(42))
+                .andExpect(jsonPath("$[0].title").value("打ち合わせ"))
+                .andExpect(jsonPath("$[0].dueDate").value("2026-11-04"));
+        mvc.perform(get("/calendar/holidays").param("from", from.toString()).param("to", to.toString()))
+                .andExpect(status().isOk()).andExpect(content().json("{\"2026-11-03\":\"文化の日\"}"))
+                .andExpect(header().doesNotExist("X-Holidays-Unavailable"));
+        mvc.perform(get("/calendar/weather").param("latitude", "35").param("longitude", "139")
+                .param("from", from.toString()).param("to", to.toString()))
+                .andExpect(status().isOk()).andExpect(content().json("{\"2026-11-04\":\"晴れ\"}"));
+        for (String path : List.of("/api/todos", "/api/holidays", "/api/weather")) {
+            mvc.perform(get(path)).andExpect(status().isUnauthorized());
+        }
+        mvc.perform(post("/calendar/todos")).andExpect(status().isMethodNotAllowed());
+        when(holidays.fetchHolidays()).thenReturn(new com.example.todoapp.api.HolidayClient.Result(java.util.Map.of(), true));
+        mvc.perform(get("/calendar/holidays")).andExpect(status().isOk())
+                .andExpect(header().string("X-Holidays-Unavailable", "true"));
+    }
 
     @Test void publicTaskWidgetsWorkWithoutOpeningAuthenticatedApiRoutes() throws Exception {
         when(progress.categoryProgress()).thenReturn(List.of());
