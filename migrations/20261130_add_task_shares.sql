@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS task_shares (
+    token VARCHAR(36) PRIMARY KEY,
+    todo_id BIGINT UNSIGNED NOT NULL,
+    created_by VARCHAR(255) NOT NULL,
+    expires_at TIMESTAMP NOT NULL,
+    FOREIGN KEY (todo_id) REFERENCES todos(id) ON DELETE CASCADE
+);

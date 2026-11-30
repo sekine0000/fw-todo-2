@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer"><title>共有リンクの管理</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body><main class="container">
+    <h1>共有リンクの管理</h1><h2 th:text="${todo.title}"></h2>
+    <p>リンクを知っている人は、タスクとメモを閲覧できます。有効期限はUTCで表示しています。</p>
+    <form method="post" th:action="@{/todos/{id}/shares(id=${todo.id})}">
+        <label for="duration">有効期限</label>
+        <select id="duration" name="duration">
+            <option value="1h">1時間</option><option value="24h" selected>24時間</option><option value="7d">7日</option>
+        </select>
+        <button class="btn" type="submit">共有リンクを生成</button>
+    </form>
+    <p id="copy-status" role="status" aria-live="polite"></p>
+    <p th:if="${#lists.isEmpty(shares)}">有効な共有リンクはありません。</p>
+    <section th:each="share : ${shares}">
+        <label>共有リンク <input readonly class="share-url" th:value="@{/share/{token}(token=${share.token})}"></label>
+        <button class="btn copy-share" type="button">コピー</button>
+        <p>有効期限（UTC）: <span th:text="${share.expiresAt}"></span></p>
+        <form method="post" th:action="@{/todos/{id}/shares/{token}/revoke(id=${todo.id},token=${share.token})}">
+            <button class="btn" type="submit">無効化</button>
+        </form>
+    </section>
+    <a th:href="@{/todos/{id}(id=${todo.id})}">タスクに戻る</a>
+</main><script defer th:src="@{/js/task-shares.js}"></script></body></html>

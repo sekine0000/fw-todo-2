@@ -16,7 +16,7 @@ public class AuditSecurityConfiguration {
         return http.securityMatcher("/admin/**", "/login", "/logout")
                 .authorizeHttpRequests(auth -> auth.requestMatchers("/login").permitAll()
                         .anyRequest().hasRole("ADMIN"))
-                .formLogin(form -> form.defaultSuccessUrl("/admin/audit-logs", true))
+                .formLogin(form -> form.defaultSuccessUrl("/admin/audit-logs", false))
                 .build();
     }
 
@@ -25,11 +25,18 @@ public class AuditSecurityConfiguration {
     SecurityFilterChain applicationSecurity(HttpSecurity http) throws Exception {
         // Existing public API/MCP clients have no CSRF tokens. Still load the login session
         // so ToDo changes made by signed-in users carry their identity in the audit log.
-        return http.authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+        return http.authorizeHttpRequests(auth -> auth.requestMatchers("/share/**").permitAll()
+                        .requestMatchers("/todos/*/shares", "/todos/*/shares/**").permitAll()
+                        .anyRequest().permitAll())
+                .exceptionHandling(errors -> errors.authenticationEntryPoint(
+                        new org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint("/login")))
                 .csrf(csrf -> csrf.requireCsrfProtectionMatcher(request ->
                         ("POST".equals(request.getMethod())
                                 && request.getRequestURI().substring(request.getContextPath().length())
                                         .matches("/api/todos/[^/]+/favorite"))
+                        || ("POST".equals(request.getMethod())
+                                && request.getRequestURI().substring(request.getContextPath().length())
+                                        .matches("/todos/[^/]+/shares(?:/.*)?"))
                         || ("POST".equals(request.getMethod())
                                 && (request.getContextPath() + "/api/todo").equals(request.getRequestURI()))
                         || ("PATCH".equals(request.getMethod())
