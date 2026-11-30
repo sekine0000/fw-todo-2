@@ -9,6 +9,19 @@
 <body><div th:replace="~{fragments/theme :: toggle}"></div><main class="container">
     <h1>共有リンクの管理</h1><h2 th:text="${todo.title}"></h2>
     <p>リンクを知っている人は、タスクとメモを閲覧できます。有効期限はUTCで表示しています。</p>
+    <h3>パーマリンク（期限なし）</h3>
+    <p>リンクを知っている人が閲覧できます。公開を終了する場合は無効化してください。</p>
+    <form method="post" th:if="${permalink == null}" th:action="@{/todos/{id}/shares/permalink(id=${todo.id})}">
+        <button class="btn" type="submit">パーマリンクを生成</button>
+    </form>
+    <section th:if="${permalink != null}">
+        <label>パーマリンク <input readonly class="share-url" th:value="@{/share/{token}(token=${permalink})}"></label>
+        <button class="btn copy-share" type="button">コピー</button>
+        <form method="post" th:action="@{/todos/{id}/shares/{token}/revoke(id=${todo.id},token=${permalink})}">
+            <button class="btn" type="submit">無効化</button>
+        </form>
+    </section>
+    <h3>期限付きリンク</h3>
     <form method="post" th:action="@{/todos/{id}/shares(id=${todo.id})}">
         <label for="duration">有効期限</label>
         <select id="duration" name="duration">

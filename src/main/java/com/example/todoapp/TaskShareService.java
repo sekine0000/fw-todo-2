@@ -33,14 +33,23 @@ public class TaskShareService {
         shares.insert(share);
         return share;
     }
+    public String createPermalink(Long id) {
+        task(id);
+        shares.createPermalink(id, UUID.randomUUID().toString());
+        String token = shares.permalink(id);
+        if (token == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        return token;
+    }
+    public String permalink(Long id) { return shares.permalink(id); }
     public List<TaskShareMapper.Share> list(Long id) { return shares.list(id, now()); }
     public void revoke(Long id, String token) {
-        if (shares.revoke(id, token) == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        if (shares.revokePermalink(id, token) == 0 && shares.revoke(id, token) == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
     }
     public Todo view(String token) {
         if (!token.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"))
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        Todo todo = shares.view(token, now());
+        Todo todo = shares.viewPermalink(token);
+        if (todo == null) todo = shares.view(token, now());
         if (todo == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         return todo;
     }

@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ToDo">
+    <meta property="og:title" th:content="${todo.title}">
+    <meta property="og:description" th:content="${shareDescription}">
+    <meta property="og:url" th:content="${shareUrl}">
+    <meta property="og:image" th:content="${shareImage}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer"><title>共有タスク</title>
     <th:block th:replace="~{fragments/theme :: head}"></th:block>

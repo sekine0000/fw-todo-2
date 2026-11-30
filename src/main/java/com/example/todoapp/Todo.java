@@ -24,6 +24,9 @@ public class Todo {
     /** 登録時に採番される識別子。 */
     private Long id;
 
+    /** 公開共有を有効にしたときだけ設定されるUUID。 */
+    private String shareToken;
+
     private Long parentId;
     private Integer displayOrder;
 

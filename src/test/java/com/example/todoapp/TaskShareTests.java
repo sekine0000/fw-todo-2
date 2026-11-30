@@ -34,6 +34,9 @@ class TaskShareTests {
         var ds = new DriverManagerDataSource("jdbc:h2:mem:shares;MODE=MySQL;DB_CLOSE_DELAY=-1", "sa", "");
         var jdbc = new JdbcTemplate(ds);
         jdbc.execute("CREATE TABLE todos(id BIGINT PRIMARY KEY, title VARCHAR(255), deleted_at TIMESTAMP, archived BOOLEAN DEFAULT FALSE)");
+        var permalinkSchema = new PermalinkSchemaInitializer(ds);
+        permalinkSchema.afterPropertiesSet();
+        permalinkSchema.afterPropertiesSet();
         var initializer = new TaskShareSchemaInitializer(ds);
         initializer.afterPropertiesSet();
         initializer.afterPropertiesSet();
@@ -50,6 +53,15 @@ class TaskShareTests {
         todo.setId(1L);
         when(todos.findById(1L)).thenReturn(todo);
         var service = new TaskShareService(mapper, todos);
+        String permalink = service.createPermalink(1L);
+        assertThat(UUID.fromString(permalink).version()).isEqualTo(4);
+        assertThat(service.createPermalink(1L)).isEqualTo(permalink);
+        assertThat(service.view(permalink).getTitle()).isEqualTo("Task");
+        jdbc.update("UPDATE todos SET archived=TRUE WHERE id=1");
+        assertThatThrownBy(() -> service.view(permalink)).hasMessageContaining("404");
+        jdbc.update("UPDATE todos SET archived=FALSE WHERE id=1");
+        service.revoke(1L, permalink);
+        assertThatThrownBy(() -> service.view(permalink)).hasMessageContaining("404");
         for (String duration : new String[]{"1h", "24h", "7d"}) {
             var share = service.create(1L, duration, "alice");
             assertThat(UUID.fromString(share.token()).version()).isEqualTo(4);

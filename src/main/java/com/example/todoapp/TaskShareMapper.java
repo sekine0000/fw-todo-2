@@ -6,6 +6,17 @@ import org.apache.ibatis.annotations.*;
 
 @Mapper
 public interface TaskShareMapper {
+    @Update("UPDATE todos SET share_token=#{token} WHERE id=#{id} AND share_token IS NULL AND deleted_at IS NULL AND archived=FALSE")
+    int createPermalink(@Param("id") Long id, @Param("token") String token);
+
+    @Select("SELECT share_token FROM todos WHERE id=#{id} AND deleted_at IS NULL AND archived=FALSE")
+    String permalink(Long id);
+
+    @Select("SELECT * FROM todos WHERE share_token=#{token} AND deleted_at IS NULL AND archived=FALSE")
+    Todo viewPermalink(String token);
+
+    @Update("UPDATE todos SET share_token=NULL WHERE id=#{id} AND share_token=#{token}")
+    int revokePermalink(@Param("id") Long id, @Param("token") String token);
     record Share(String token, Long todoId, String createdBy, LocalDateTime expiresAt) {}
 
     @Insert("INSERT INTO task_shares(token,todo_id,created_by,expires_at) VALUES(#{token},#{todoId},#{createdBy},#{expiresAt})")
