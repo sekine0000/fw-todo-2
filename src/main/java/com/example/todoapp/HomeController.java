@@ -86,10 +86,17 @@ public class HomeController {
         long currentPage = Math.min(Math.max(1, page), totalPages);
 
         model.addAttribute("trash", showTrash);
-        model.addAttribute("todos", showTrash
+        List<Todo> todos = showTrash
                 ? todoService.searchTrashPage(keyword, category, selectedOrder, (currentPage - 1) * 10)
                 : todoService.searchPage(keyword, category, selectedOrder, showCompleted,
-                (currentPage - 1) * 10));
+                (currentPage - 1) * 10);
+        model.addAttribute("todos", todos);
+        var countdownNow = java.time.ZonedDateTime.now();
+        model.addAttribute("countdowns", showTrash ? List.of() : todos.stream()
+                .filter(todo -> todo.getDueDate() != null && !Boolean.TRUE.equals(todo.getCompleted())
+                        && !Boolean.TRUE.equals(todo.getArchived()) && todo.getDeletedAt() == null)
+                .map(todo -> DeadlineCountdown.from(todo, countdownNow)).toList());
+        model.addAttribute("countdownZone", countdownNow.getZone().getId());
         model.addAttribute("currentPage", currentPage);
         model.addAttribute("totalPages", totalPages);
         model.addAttribute("keyword", keyword);

@@ -8,6 +8,7 @@
     <title>やること一覧</title>
     <link rel="stylesheet" th:href="@{/css/style.css(v='20261126-2')}">
     <link rel="stylesheet" th:href="@{/css/progress.css}">
+    <link rel="stylesheet" th:href="@{/css/countdown.css}">
 </head>
 <body>
     <div class="container">
@@ -80,6 +81,24 @@
         <a class="btn" th:href="@{/api/todos.csv(keyword=${keyword}, category=${category}, order=${order}, showCompleted=${showCompleted}, trash=${trash ? 1 : null})}">CSVを書き出す</a>
 
         <p id="todo-empty" th:if="${#lists.isEmpty(todos)}" th:text="${trash ? '削除済みのやることはありません' : 'まだ1件も登録されていません'}"></p>
+
+        <section class="deadline-section" th:unless="${trash}" aria-labelledby="deadline-heading">
+            <h2 id="deadline-heading">期限カウントダウン</h2>
+            <p>表示中のページの未完了タスクが対象です。期限日の終了まで（<span th:text="${countdownZone}"></span>）。</p>
+            <p class="deadline-legend">赤：24時間以内 ／ 黄：3日以内 ／ 緑：3日超</p>
+            <p th:if="${#lists.isEmpty(countdowns)}">期限付きの未完了タスクはありません。</p>
+            <div class="countdown-grid">
+                <article class="countdown-card" th:each="countdown : ${countdowns}"
+                         th:classappend="${'countdown-' + countdown.urgency}"
+                         th:attr="data-remaining-ms=${countdown.remainingMillis},data-title=${countdown.title}">
+                    <h3><a th:href="@{/todos/{id}(id=${countdown.id})}" th:text="${countdown.title}"></a></h3>
+                    <p>期限：<time th:datetime="${countdown.dueDate}" th:text="${countdown.dueDate}"></time></p>
+                    <p class="countdown-time" th:text="${countdown.remainingText}"></p>
+                    <p class="countdown-state" th:text="${countdown.remainingMillis == 0 ? '期限切れ' : (countdown.urgency == 'urgent' ? '24時間以内' : (countdown.urgency == 'soon' ? '3日以内' : '3日超'))}"></p>
+                </article>
+            </div>
+        </section>
+        <div id="deadline-toasts" class="deadline-toasts" role="status" aria-live="polite" aria-relevant="additions"></div>
 
         <form id="bulk-delete-form" method="post" th:action="@{/todos/bulk-delete}"
               th:unless="${trash}">
@@ -165,6 +184,7 @@
         </nav>
     </div>
     <script th:src="@{/js/todo-progress.js}" defer></script>
+    <script th:src="@{/js/todo-countdown.js}" defer></script>
     <script th:src="@{/js/todo-reorder.js}" defer></script>
     <script th:src="@{/js/todo-quick-add.js}" defer></script>
     <script>
