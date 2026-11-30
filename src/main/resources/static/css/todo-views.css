@@ -1,0 +1,81 @@
+.todo-view-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+.todo-view-controls[hidden], .todo-view .todo-table[hidden] { display: none; }
+.todo-view-controls button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+.todo-view-controls button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--button-text);
+    border-color: var(--accent);
+}
+.todo-view-controls button:focus-visible, .todo-view:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+.todo-view { max-width: 100%; }
+.view-table { overflow-x: auto; }
+.view-table .todo-table { min-width: 720px; }
+.todo-view:is(.view-list, .view-grid) .todo-table { display: block; }
+.todo-view:is(.view-list, .view-grid) thead,
+.todo-view:is(.view-list, .view-grid) thead tr { display: block; }
+/* Keep bulk selection visible above the cards. */
+.todo-view:is(.view-list, .view-grid) th { display: none; }
+.todo-view:is(.view-list, .view-grid) th.todo-selection-heading {
+    display: block;
+    border: 0;
+    background: transparent;
+    padding: 8px 0;
+}
+.todo-view:is(.view-list, .view-grid) tbody { display: grid; gap: 16px; }
+.view-grid tbody { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.todo-view:is(.view-list, .view-grid) tbody tr {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+}
+.todo-view:is(.view-list, .view-grid) td {
+    display: block;
+    border: 0;
+    padding: 4px 0;
+    overflow-wrap: anywhere;
+}
+.todo-view:is(.view-list, .view-grid) td::before {
+    content: attr(data-label) "：";
+    color: var(--text-muted);
+    font-weight: bold;
+}
+.todo-view:is(.view-list, .view-grid) td.todo-selection-cell::before { content: none; }
+.todo-view:is(.view-list, .view-grid) td:last-child { margin-top: auto; }
+.todo-view:is(.view-list, .view-grid) td form { margin: 4px 0; }
+.todo-view.view-list tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+}
+.view-list td:last-child { grid-column: 1 / -1; }
+.todo-view:is(.view-list, .view-grid) tbody tr.todo-overdue {
+    background: var(--overdue-background);
+}
+@media (max-width: 1023px) {
+    .view-grid tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+    .view-grid tbody, .view-list tbody tr { grid-template-columns: minmax(0, 1fr); }
+    .todo-view-controls button { flex: 1; padding-inline: 8px; }
+}

@@ -12,6 +12,7 @@
     <link rel="stylesheet" th:href="@{/css/progress.css}">
     <link rel="stylesheet" th:href="@{/css/countdown.css}">
     <link rel="stylesheet" th:href="@{/css/export.css}">
+    <link rel="stylesheet" th:href="@{/css/todo-views.css}">
 </head>
 <body>
     <div th:replace="~{fragments/theme :: toggle}"></div>
@@ -141,6 +142,12 @@
 
         <p th:if="${!trash and order == 'manual'}">行をドラッグして並び替えできます（表示中のページ内）。</p>
         <p id="reorder-status" role="status" aria-live="polite"></p>
+        <div id="todo-view-controls" class="todo-view-controls" role="group" aria-label="タスク一覧の表示モード" hidden>
+            <button type="button" data-todo-view="list" aria-controls="todo-view" aria-pressed="false">リスト</button>
+            <button type="button" data-todo-view="grid" aria-controls="todo-view" aria-pressed="false">グリッド</button>
+            <button type="button" data-todo-view="table" aria-controls="todo-view" aria-pressed="true">テーブル</button>
+        </div>
+        <div id="todo-view" class="todo-view view-table" role="region" aria-label="タスク一覧" tabindex="0">
         <table class="todo-table" th:hidden="${#lists.isEmpty(todos)}">
             <thead>
                 <tr>
@@ -200,6 +207,7 @@
                 </tr>
             </tbody>
         </table>
+        </div>
         <nav class="pagination" aria-label="ページ選択" th:if="${totalPages > 1}">
             <th:block th:each="number : ${#numbers.sequence(1, totalPages)}">
                 <span class="btn" aria-current="page" th:if="${number == currentPage}" th:text="${number}"></span>
@@ -214,6 +222,7 @@
     <script th:src="@{/js/todo-countdown.js}" defer></script>
     <script th:src="@{/js/todo-reorder.js}" defer></script>
     <script th:src="@{/js/todo-quick-add.js}" defer></script>
+    <script th:src="@{/js/todo-views.js}" defer></script>
     <script>
         const bulkDeleteForm = document.getElementById('bulk-delete-form');
         if (bulkDeleteForm) {
