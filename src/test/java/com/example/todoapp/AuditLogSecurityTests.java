@@ -13,6 +13,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(AuditLogController.class)
 @Import(AuditSecurityConfiguration.class)
+@org.springframework.boot.autoconfigure.ImportAutoConfiguration(
+        org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration.class)
+@org.springframework.boot.context.properties.EnableConfigurationProperties(
+        org.springframework.boot.security.autoconfigure.SecurityProperties.class)
+@org.springframework.test.context.TestPropertySource(properties = {
+        "spring.security.user.name=admin",
+        "SPRING_SECURITY_USER_PASSWORD=audit-login-test-password",
+        "spring.security.user.roles=ADMIN"
+})
 class AuditLogSecurityTests {
     @Autowired MockMvc mvc;
     @MockitoBean AuditLogService logs;
@@ -23,6 +32,14 @@ class AuditLogSecurityTests {
         mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppContextSetup(context)
                 .apply(org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity())
                 .build();
+    }
+
+    @Test void administratorCanLoginWithConfiguredPassword() throws Exception {
+        mvc.perform(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders
+                        .formLogin().user("admin").password("audit-login-test-password"))
+                .andExpect(org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers
+                        .authenticated().withUsername("admin").withRoles("ADMIN"))
+                .andExpect(redirectedUrl("/admin/audit-logs"));
     }
 
     @Test void anonymousMustLogin() throws Exception {
