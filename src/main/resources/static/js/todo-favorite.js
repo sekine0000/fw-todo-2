@@ -23,7 +23,7 @@
             button.classList.add('favorite-pop');
             status.textContent = data.favorite ? 'お気に入りに追加しました' : 'お気に入りを解除しました';
             if (!data.favorite && new URLSearchParams(location.search).get('favoriteOnly') === 'true') {
-                window.setTimeout(() => location.reload(), 300);
+                document.dispatchEvent(new Event('todo:refresh'));
             }
         } catch {
             status.textContent = '変更できませんでした。ページを再読み込みしてお試しください。';
@@ -31,6 +31,6 @@
     });
     document.addEventListener('todo:added', () => {
         // Refresh counts, filtering, pagination, and server-rendered favorite controls together.
-        location.reload();
+        document.dispatchEvent(new Event('todo:refresh'));
     });
 })();

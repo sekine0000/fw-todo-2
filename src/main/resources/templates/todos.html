@@ -13,10 +13,12 @@
     <link rel="stylesheet" th:href="@{/css/countdown.css}">
     <link rel="stylesheet" th:href="@{/css/export.css}">
     <link rel="stylesheet" th:href="@{/css/todo-views.css}">
+    <link rel="stylesheet" th:href="@{/css/todo-live.css}">
 </head>
 <body>
     <div th:replace="~{fragments/theme :: toggle}"></div>
     <div class="container">
+        <p id="todo-live-status" role="status" aria-live="polite" th:attr="data-events-url=@{/api/todos/events}">リアルタイム接続中…</p>
         <p><a th:href="@{/weekly-reports}">週次レポート</a></p>
         <p><a th:href="@{/settings/notifications}">通知設定</a></p>
         <section id="todo-progress" class="todo-progress" th:unless="${trash}"
@@ -236,6 +238,7 @@
     <script th:src="@{/js/todo-reorder.js}" defer></script>
     <script th:src="@{/js/todo-quick-add.js}" defer></script>
     <script th:src="@{/js/todo-views.js}" defer></script>
+    <script th:src="@{/js/todo-live.js}" defer></script>
     <script>
         const bulkDeleteForm = document.getElementById('bulk-delete-form');
         if (bulkDeleteForm) {
@@ -258,6 +261,7 @@
             });
             document.getElementById('todo-rows').addEventListener('change', updateSelection);
             document.addEventListener('todo:added', updateSelection);
+            document.addEventListener('todo:synced', updateSelection);
             bulkDeleteForm.addEventListener('submit', event => {
                 const count = checkboxes().filter(checkbox => checkbox.checked).length;
                 if (count === 0 || (event.submitter === deleteButton

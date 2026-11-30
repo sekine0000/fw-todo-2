@@ -46,4 +46,5 @@
         }
     }));
     document.addEventListener('todo:added', labelCells);
+    document.addEventListener('todo:synced', labelCells);
 })();

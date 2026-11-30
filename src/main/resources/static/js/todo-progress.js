@@ -78,5 +78,6 @@
         }
     }
     refresh();
+    document.addEventListener('todo:synced', refresh);
     setInterval(refresh, 30000);
 })();

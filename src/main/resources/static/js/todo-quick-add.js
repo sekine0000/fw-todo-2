@@ -79,6 +79,7 @@
             const actions = cell('');
             link('/edit', '編集', actions);
             link('/delete', '削除', actions);
+            [...rows.children].filter(existing => existing.dataset.id === String(data.id)).forEach(existing => existing.remove());
             rows.prepend(row);
             rows.closest('table').hidden = false;
             document.getElementById('todo-empty')?.remove();

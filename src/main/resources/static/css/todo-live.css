@@ -1,0 +1,9 @@
+.todo-live-added { animation: todo-live-add .6s ease-out; }
+.todo-live-updated { animation: todo-live-update 1s ease-out; }
+.todo-live-deleted { animation: todo-live-delete .25s ease-in forwards; pointer-events: none; }
+@keyframes todo-live-add { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes todo-live-update { from { background-color: var(--label-display-priority-medium, #ffe08a); } to { background-color: transparent; } }
+@keyframes todo-live-delete { to { opacity: 0; transform: translateX(16px); } }
+@media (prefers-reduced-motion: reduce) {
+    .todo-live-added, .todo-live-updated, .todo-live-deleted { animation: none; }
+}
